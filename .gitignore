@@ -9,5 +9,7 @@ out/
 data/
 public/pdfjs/
 
-supabase/.temp/
-supabase/.branches/
+/VALIDATION.md
+/ARCHITECTURE.md
+/Lecture Intelligence — Build Plan.md
+/supabase/
