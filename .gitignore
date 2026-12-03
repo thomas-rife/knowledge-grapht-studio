@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.next-dev/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+.DS_Store
+data/
+public/pdfjs/
+
+supabase/.temp/
+supabase/.branches/

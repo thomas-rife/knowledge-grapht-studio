@@ -1,0 +1,2124 @@
+{
+  "seed_version": "cmsi3300-intro-ai-v2",
+  "course_code": "CMSI 3300",
+  "description": "Introductory Artificial Intelligence: agents, search, games, logic, probability, learning, and sequential decisions.",
+  "graph": {
+    "reactFlowNodes": [
+      {
+        "id": "330001",
+        "type": "editableNode",
+        "position": {
+          "x": 1920,
+          "y": 100
+        },
+        "data": {
+          "label": "Artificial Intelligence",
+          "category": "Intelligent Agents and Problem Formulation",
+          "description": "Study of agents that perceive, reason, learn, and act to achieve goals.",
+          "importance": "core",
+          "generatedTopicId": "ai"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330002",
+        "type": "editableNode",
+        "position": {
+          "x": 1790,
+          "y": 320
+        },
+        "data": {
+          "label": "Rational Agents",
+          "category": "Intelligent Agents and Problem Formulation",
+          "description": "Choose actions that maximize expected performance given available information.",
+          "importance": "core",
+          "generatedTopicId": "rational-agents"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330003",
+        "type": "editableNode",
+        "position": {
+          "x": 2180,
+          "y": 540
+        },
+        "data": {
+          "label": "PEAS Descriptions",
+          "category": "Intelligent Agents and Problem Formulation",
+          "description": "Specify a task using performance measure, environment, actuators, and sensors.",
+          "importance": "core",
+          "generatedTopicId": "peas"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330004",
+        "type": "editableNode",
+        "position": {
+          "x": 2180,
+          "y": 760
+        },
+        "data": {
+          "label": "Task Environments",
+          "category": "Intelligent Agents and Problem Formulation",
+          "description": "Classify observability, uncertainty, dynamics, discreteness, and other agents.",
+          "importance": "core",
+          "generatedTopicId": "environments"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330005",
+        "type": "editableNode",
+        "position": {
+          "x": 1400,
+          "y": 540
+        },
+        "data": {
+          "label": "State Spaces",
+          "category": "Intelligent Agents and Problem Formulation",
+          "description": "Represent possible situations and transitions relevant to a problem.",
+          "importance": "core",
+          "generatedTopicId": "state-spaces"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330006",
+        "type": "editableNode",
+        "position": {
+          "x": 958,
+          "y": 980
+        },
+        "data": {
+          "label": "Problem Formulation",
+          "category": "Intelligent Agents and Problem Formulation",
+          "description": "Define the initial state, actions, transition model, goal test, and path cost.",
+          "importance": "core",
+          "generatedTopicId": "problem-formulation"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330007",
+        "type": "editableNode",
+        "position": {
+          "x": 360,
+          "y": 1200
+        },
+        "data": {
+          "label": "Graph Search",
+          "category": "Uninformed and Heuristic Search",
+          "description": "Explore a frontier while tracking reached states to avoid redundant work.",
+          "importance": "core",
+          "generatedTopicId": "graph-search"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330008",
+        "type": "editableNode",
+        "position": {
+          "x": 100,
+          "y": 1420
+        },
+        "data": {
+          "label": "Breadth-First Search",
+          "category": "Uninformed and Heuristic Search",
+          "description": "Expand the shallowest frontier nodes; optimal when all step costs are equal.",
+          "importance": "core",
+          "generatedTopicId": "bfs"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330009",
+        "type": "editableNode",
+        "position": {
+          "x": 360,
+          "y": 1420
+        },
+        "data": {
+          "label": "Uniform-Cost Search",
+          "category": "Uninformed and Heuristic Search",
+          "description": "Expand the lowest accumulated path cost; optimal with suitable positive step costs.",
+          "importance": "core",
+          "generatedTopicId": "ucs"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330010",
+        "type": "editableNode",
+        "position": {
+          "x": 620,
+          "y": 1200
+        },
+        "data": {
+          "label": "Heuristic Functions",
+          "category": "Uninformed and Heuristic Search",
+          "description": "Estimate remaining cost using problem-specific information.",
+          "importance": "core",
+          "generatedTopicId": "heuristics"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330011",
+        "type": "editableNode",
+        "position": {
+          "x": 620,
+          "y": 1420
+        },
+        "data": {
+          "label": "Admissible Heuristics",
+          "category": "Uninformed and Heuristic Search",
+          "description": "A heuristic is admissible when it never overestimates optimal remaining cost.",
+          "importance": "core",
+          "generatedTopicId": "admissibility"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330012",
+        "type": "editableNode",
+        "position": {
+          "x": 620,
+          "y": 1640
+        },
+        "data": {
+          "label": "Consistent Heuristics",
+          "category": "Uninformed and Heuristic Search",
+          "description": "A heuristic satisfies h(n) <= c(n,a,n′) + h(n′) on every edge.",
+          "importance": "core",
+          "generatedTopicId": "consistency"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330013",
+        "type": "editableNode",
+        "position": {
+          "x": 360,
+          "y": 1860
+        },
+        "data": {
+          "label": "A* Search",
+          "category": "Uninformed and Heuristic Search",
+          "description": "Expand the lowest f(n) = g(n) + h(n) to combine cost and guidance.",
+          "importance": "core",
+          "generatedTopicId": "astar"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330014",
+        "type": "editableNode",
+        "position": {
+          "x": 1140,
+          "y": 1200
+        },
+        "data": {
+          "label": "Adversarial Search",
+          "category": "Adversarial Search and Constraint Satisfaction",
+          "description": "Model decisions when another agent pursues a conflicting objective.",
+          "importance": "core",
+          "generatedTopicId": "adversarial"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330015",
+        "type": "editableNode",
+        "position": {
+          "x": 1140,
+          "y": 1420
+        },
+        "data": {
+          "label": "Minimax",
+          "category": "Adversarial Search and Constraint Satisfaction",
+          "description": "Choose the action with the best guaranteed utility against optimal opposition.",
+          "importance": "core",
+          "generatedTopicId": "minimax"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330016",
+        "type": "editableNode",
+        "position": {
+          "x": 1140,
+          "y": 1640
+        },
+        "data": {
+          "label": "Alpha-Beta Pruning",
+          "category": "Adversarial Search and Constraint Satisfaction",
+          "description": "Skip minimax branches that cannot change the root decision.",
+          "importance": "core",
+          "generatedTopicId": "alpha-beta"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330017",
+        "type": "editableNode",
+        "position": {
+          "x": 1660,
+          "y": 1200
+        },
+        "data": {
+          "label": "Constraint Satisfaction Problems",
+          "category": "Adversarial Search and Constraint Satisfaction",
+          "description": "Represent a problem using variables, domains, and constraints.",
+          "importance": "core",
+          "generatedTopicId": "csp"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330018",
+        "type": "editableNode",
+        "position": {
+          "x": 1400,
+          "y": 1420
+        },
+        "data": {
+          "label": "Backtracking Search",
+          "category": "Adversarial Search and Constraint Satisfaction",
+          "description": "Build a consistent assignment and undo choices that lead to failure.",
+          "importance": "core",
+          "generatedTopicId": "backtracking"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330019",
+        "type": "editableNode",
+        "position": {
+          "x": 1530,
+          "y": 1640
+        },
+        "data": {
+          "label": "Minimum Remaining Values",
+          "category": "Adversarial Search and Constraint Satisfaction",
+          "description": "Choose the unassigned variable with the fewest legal values.",
+          "importance": "core",
+          "generatedTopicId": "mrv"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330020",
+        "type": "editableNode",
+        "position": {
+          "x": 1660,
+          "y": 1420
+        },
+        "data": {
+          "label": "Constraint Propagation",
+          "category": "Adversarial Search and Constraint Satisfaction",
+          "description": "Remove unsupported domain values before or during search.",
+          "importance": "core",
+          "generatedTopicId": "propagation"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330021",
+        "type": "editableNode",
+        "position": {
+          "x": 2180,
+          "y": 1200
+        },
+        "data": {
+          "label": "Propositional Logic",
+          "category": "Knowledge, Logic, and Planning",
+          "description": "Represent facts and connectives with truth-valued sentences.",
+          "importance": "core",
+          "generatedTopicId": "propositional"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330022",
+        "type": "editableNode",
+        "position": {
+          "x": 1920,
+          "y": 1420
+        },
+        "data": {
+          "label": "Logical Entailment",
+          "category": "Knowledge, Logic, and Planning",
+          "description": "A knowledge base entails a sentence when every model of the base satisfies it.",
+          "importance": "core",
+          "generatedTopicId": "entailment"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330023",
+        "type": "editableNode",
+        "position": {
+          "x": 1920,
+          "y": 1640
+        },
+        "data": {
+          "label": "Resolution Inference",
+          "category": "Knowledge, Logic, and Planning",
+          "description": "Derive clauses and prove entailment by refuting the negated query.",
+          "importance": "core",
+          "generatedTopicId": "resolution"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330024",
+        "type": "editableNode",
+        "position": {
+          "x": 2180,
+          "y": 1420
+        },
+        "data": {
+          "label": "First-Order Logic",
+          "category": "Knowledge, Logic, and Planning",
+          "description": "Express objects, relations, variables, and quantified statements.",
+          "importance": "core",
+          "generatedTopicId": "first-order"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330025",
+        "type": "editableNode",
+        "position": {
+          "x": 2440,
+          "y": 1640
+        },
+        "data": {
+          "label": "Classical Planning",
+          "category": "Knowledge, Logic, and Planning",
+          "description": "Find an action sequence from preconditions and effects to a goal state.",
+          "importance": "core",
+          "generatedTopicId": "planning"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330026",
+        "type": "editableNode",
+        "position": {
+          "x": 3220,
+          "y": 1200
+        },
+        "data": {
+          "label": "Random Variables",
+          "category": "Probability and Bayesian Networks",
+          "description": "Represent uncertain outcomes with probability distributions.",
+          "importance": "core",
+          "generatedTopicId": "random-variables"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330027",
+        "type": "editableNode",
+        "position": {
+          "x": 2960,
+          "y": 1420
+        },
+        "data": {
+          "label": "Conditional Probability",
+          "category": "Probability and Bayesian Networks",
+          "description": "Update the sample space using evidence: P(A|B) = P(A,B)/P(B).",
+          "importance": "core",
+          "generatedTopicId": "conditional-probability"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330028",
+        "type": "editableNode",
+        "position": {
+          "x": 2830,
+          "y": 1640
+        },
+        "data": {
+          "label": "Bayes’ Rule",
+          "category": "Probability and Bayesian Networks",
+          "description": "Reverse conditioning to combine a prior probability with evidence likelihood.",
+          "importance": "core",
+          "generatedTopicId": "bayes"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330029",
+        "type": "editableNode",
+        "position": {
+          "x": 3350,
+          "y": 1640
+        },
+        "data": {
+          "label": "Conditional Independence",
+          "category": "Probability and Bayesian Networks",
+          "description": "Given evidence Z, X and Y factor as P(X,Y|Z) = P(X|Z)P(Y|Z).",
+          "importance": "core",
+          "generatedTopicId": "conditional-independence"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330030",
+        "type": "editableNode",
+        "position": {
+          "x": 3090,
+          "y": 1860
+        },
+        "data": {
+          "label": "Bayesian Networks",
+          "category": "Probability and Bayesian Networks",
+          "description": "Use a directed acyclic graph and local conditional probabilities to represent a joint distribution.",
+          "importance": "core",
+          "generatedTopicId": "bayesian-networks"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330031",
+        "type": "editableNode",
+        "position": {
+          "x": 2830,
+          "y": 2080
+        },
+        "data": {
+          "label": "Probabilistic Inference",
+          "category": "Probability and Bayesian Networks",
+          "description": "Compute posterior beliefs by conditioning on evidence and summing over hidden variables.",
+          "importance": "core",
+          "generatedTopicId": "inference"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330032",
+        "type": "editableNode",
+        "position": {
+          "x": 2440,
+          "y": 1860
+        },
+        "data": {
+          "label": "Supervised Learning",
+          "category": "Machine Learning and Neural Networks",
+          "description": "Learn a predictive mapping from labeled examples.",
+          "importance": "core",
+          "generatedTopicId": "supervised"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330033",
+        "type": "editableNode",
+        "position": {
+          "x": 2310,
+          "y": 2080
+        },
+        "data": {
+          "label": "Training, Validation, and Test Sets",
+          "category": "Machine Learning and Neural Networks",
+          "description": "Fit on training data, tune on validation data, and reserve test data for final evaluation.",
+          "importance": "core",
+          "generatedTopicId": "splits"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330034",
+        "type": "editableNode",
+        "position": {
+          "x": 2570,
+          "y": 2080
+        },
+        "data": {
+          "label": "Loss Functions",
+          "category": "Machine Learning and Neural Networks",
+          "description": "Quantify prediction errors to define a learning objective.",
+          "importance": "core",
+          "generatedTopicId": "loss"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330035",
+        "type": "editableNode",
+        "position": {
+          "x": 2570,
+          "y": 2300
+        },
+        "data": {
+          "label": "Gradient Descent",
+          "category": "Machine Learning and Neural Networks",
+          "description": "Update parameters against the gradient to reduce a differentiable objective.",
+          "importance": "core",
+          "generatedTopicId": "gradient-descent"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330036",
+        "type": "editableNode",
+        "position": {
+          "x": 2440,
+          "y": 2520
+        },
+        "data": {
+          "label": "Logistic Regression",
+          "category": "Machine Learning and Neural Networks",
+          "description": "Predict class probabilities using a sigmoid applied to a linear score.",
+          "importance": "core",
+          "generatedTopicId": "logistic-regression"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330037",
+        "type": "editableNode",
+        "position": {
+          "x": 2440,
+          "y": 2740
+        },
+        "data": {
+          "label": "Neural Networks",
+          "category": "Machine Learning and Neural Networks",
+          "description": "Compose trainable transformations and nonlinearities to learn representations.",
+          "importance": "core",
+          "generatedTopicId": "neural-networks"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330038",
+        "type": "editableNode",
+        "position": {
+          "x": 2310,
+          "y": 2300
+        },
+        "data": {
+          "label": "Overfitting and Regularization",
+          "category": "Machine Learning and Neural Networks",
+          "description": "Control excessive fitting to training noise to improve generalization.",
+          "importance": "core",
+          "generatedTopicId": "overfitting"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330039",
+        "type": "editableNode",
+        "position": {
+          "x": 3740,
+          "y": 1860
+        },
+        "data": {
+          "label": "Reinforcement Learning",
+          "category": "Markov Decision Processes and Reinforcement Learning",
+          "description": "Learn behavior from rewards obtained through interaction with an environment.",
+          "importance": "core",
+          "generatedTopicId": "reinforcement"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330040",
+        "type": "editableNode",
+        "position": {
+          "x": 3740,
+          "y": 2080
+        },
+        "data": {
+          "label": "Markov Decision Processes",
+          "category": "Markov Decision Processes and Reinforcement Learning",
+          "description": "Specify states, actions, transitions, rewards, and a discount factor.",
+          "importance": "core",
+          "generatedTopicId": "mdp"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330041",
+        "type": "editableNode",
+        "position": {
+          "x": 3610,
+          "y": 2300
+        },
+        "data": {
+          "label": "Policies",
+          "category": "Markov Decision Processes and Reinforcement Learning",
+          "description": "Map each state to an action or a distribution over actions.",
+          "importance": "core",
+          "generatedTopicId": "policies"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330042",
+        "type": "editableNode",
+        "position": {
+          "x": 3740,
+          "y": 2520
+        },
+        "data": {
+          "label": "Bellman Equations",
+          "category": "Markov Decision Processes and Reinforcement Learning",
+          "description": "Relate a state or action value to immediate reward and discounted successor values.",
+          "importance": "core",
+          "generatedTopicId": "bellman"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330043",
+        "type": "editableNode",
+        "position": {
+          "x": 3610,
+          "y": 2740
+        },
+        "data": {
+          "label": "Value Iteration",
+          "category": "Markov Decision Processes and Reinforcement Learning",
+          "description": "Repeatedly apply Bellman optimality backups to approximate optimal values.",
+          "importance": "core",
+          "generatedTopicId": "value-iteration"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330044",
+        "type": "editableNode",
+        "position": {
+          "x": 3870,
+          "y": 2740
+        },
+        "data": {
+          "label": "Q-Learning",
+          "category": "Markov Decision Processes and Reinforcement Learning",
+          "description": "Learn action values using an off-policy temporal-difference update.",
+          "importance": "core",
+          "generatedTopicId": "q-learning"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "330045",
+        "type": "editableNode",
+        "position": {
+          "x": 3870,
+          "y": 2960
+        },
+        "data": {
+          "label": "Exploration and Exploitation",
+          "category": "Markov Decision Processes and Reinforcement Learning",
+          "description": "Balance trying uncertain actions with taking currently rewarding actions.",
+          "importance": "core",
+          "generatedTopicId": "exploration"
+        },
+        "origin": [
+          0,
+          0
+        ]
+      }
+    ],
+    "reactFlowEdges": [
+      {
+        "id": "330001-330002",
+        "source": "330001",
+        "target": "330002",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Artificial Intelligence provides a foundation for Rational Agents.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330002-330003",
+        "source": "330002",
+        "target": "330003",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Rational Agents provides a foundation for PEAS Descriptions.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330003-330004",
+        "source": "330003",
+        "target": "330004",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "PEAS Descriptions provides a foundation for Task Environments.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330004-330006",
+        "source": "330004",
+        "target": "330006",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Task Environments provides a foundation for Problem Formulation.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330005-330006",
+        "source": "330005",
+        "target": "330006",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "State Spaces provides a foundation for Problem Formulation.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330006-330007",
+        "source": "330006",
+        "target": "330007",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Problem Formulation provides a foundation for Graph Search.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330007-330008",
+        "source": "330007",
+        "target": "330008",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Graph Search provides a foundation for Breadth-First Search.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330007-330009",
+        "source": "330007",
+        "target": "330009",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Graph Search provides a foundation for Uniform-Cost Search.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330006-330010",
+        "source": "330006",
+        "target": "330010",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Problem Formulation provides a foundation for Heuristic Functions.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330010-330011",
+        "source": "330010",
+        "target": "330011",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Heuristic Functions provides a foundation for Admissible Heuristics.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330011-330012",
+        "source": "330011",
+        "target": "330012",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Admissible Heuristics provides a foundation for Consistent Heuristics.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330009-330013",
+        "source": "330009",
+        "target": "330013",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Uniform-Cost Search provides a foundation for A* Search.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330012-330013",
+        "source": "330012",
+        "target": "330013",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Consistent Heuristics provides a foundation for A* Search.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330002-330014",
+        "source": "330002",
+        "target": "330014",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Rational Agents provides a foundation for Adversarial Search.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330005-330014",
+        "source": "330005",
+        "target": "330014",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "State Spaces provides a foundation for Adversarial Search.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330014-330015",
+        "source": "330014",
+        "target": "330015",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Adversarial Search provides a foundation for Minimax.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330015-330016",
+        "source": "330015",
+        "target": "330016",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Minimax provides a foundation for Alpha-Beta Pruning.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330005-330017",
+        "source": "330005",
+        "target": "330017",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "State Spaces provides a foundation for Constraint Satisfaction Problems.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330017-330018",
+        "source": "330017",
+        "target": "330018",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Constraint Satisfaction Problems provides a foundation for Backtracking Search.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330018-330019",
+        "source": "330018",
+        "target": "330019",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Backtracking Search provides a foundation for Minimum Remaining Values.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330017-330020",
+        "source": "330017",
+        "target": "330020",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Constraint Satisfaction Problems provides a foundation for Constraint Propagation.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330020-330019",
+        "source": "330020",
+        "target": "330019",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Constraint Propagation provides a foundation for Minimum Remaining Values.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330021-330022",
+        "source": "330021",
+        "target": "330022",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Propositional Logic provides a foundation for Logical Entailment.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330022-330023",
+        "source": "330022",
+        "target": "330023",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Logical Entailment provides a foundation for Resolution Inference.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330021-330024",
+        "source": "330021",
+        "target": "330024",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Propositional Logic provides a foundation for First-Order Logic.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330021-330025",
+        "source": "330021",
+        "target": "330025",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Propositional Logic provides a foundation for Classical Planning.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330026-330027",
+        "source": "330026",
+        "target": "330027",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Random Variables provides a foundation for Conditional Probability.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330027-330028",
+        "source": "330027",
+        "target": "330028",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Conditional Probability provides a foundation for Bayes’ Rule.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330027-330029",
+        "source": "330027",
+        "target": "330029",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Conditional Probability provides a foundation for Conditional Independence.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330029-330030",
+        "source": "330029",
+        "target": "330030",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Conditional Independence provides a foundation for Bayesian Networks.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330028-330031",
+        "source": "330028",
+        "target": "330031",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Bayes’ Rule provides a foundation for Probabilistic Inference.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330030-330031",
+        "source": "330030",
+        "target": "330031",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Bayesian Networks provides a foundation for Probabilistic Inference.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330027-330032",
+        "source": "330027",
+        "target": "330032",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Random Variables provides a foundation for Supervised Learning.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330032-330033",
+        "source": "330032",
+        "target": "330033",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Supervised Learning provides a foundation for Training, Validation, and Test Sets.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330032-330034",
+        "source": "330032",
+        "target": "330034",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Supervised Learning provides a foundation for Loss Functions.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330034-330035",
+        "source": "330034",
+        "target": "330035",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Loss Functions provides a foundation for Gradient Descent.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330035-330036",
+        "source": "330035",
+        "target": "330036",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Gradient Descent provides a foundation for Logistic Regression.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330036-330037",
+        "source": "330036",
+        "target": "330037",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Logistic Regression provides a foundation for Neural Networks.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330033-330038",
+        "source": "330033",
+        "target": "330038",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Training, Validation, and Test Sets provides a foundation for Overfitting and Regularization.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330034-330038",
+        "source": "330034",
+        "target": "330038",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Loss Functions provides a foundation for Overfitting and Regularization.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330004-330039",
+        "source": "330004",
+        "target": "330039",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Task Environments provides a foundation for Reinforcement Learning.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330039-330040",
+        "source": "330039",
+        "target": "330040",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Reinforcement Learning provides a foundation for Markov Decision Processes.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330027-330040",
+        "source": "330027",
+        "target": "330040",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Conditional Probability provides a foundation for Markov Decision Processes.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330040-330041",
+        "source": "330040",
+        "target": "330041",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Markov Decision Processes provides a foundation for Policies.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330041-330042",
+        "source": "330041",
+        "target": "330042",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Policies provides a foundation for Bellman Equations.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330042-330043",
+        "source": "330042",
+        "target": "330043",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Bellman Equations provides a foundation for Value Iteration.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330042-330044",
+        "source": "330042",
+        "target": "330044",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Bellman Equations provides a foundation for Q-Learning.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330044-330045",
+        "source": "330044",
+        "target": "330045",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Q-Learning provides a foundation for Exploration and Exploitation.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330004-330026",
+        "source": "330004",
+        "target": "330026",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Task Environments provides a foundation for Random Variables.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330001-330021",
+        "source": "330001",
+        "target": "330021",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Artificial Intelligence provides a foundation for Propositional Logic.",
+          "strength": "strong"
+        }
+      },
+      {
+        "id": "330001-330005",
+        "source": "330001",
+        "target": "330005",
+        "sourceHandle": "a",
+        "type": "default",
+        "animated": false,
+        "markerEnd": {
+          "type": "arrowclosed"
+        },
+        "data": {
+          "reason": "Artificial Intelligence provides a foundation for State Spaces.",
+          "strength": "strong"
+        }
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "seed_key": "cmsi3300-l1",
+      "name": "01 — Intelligent Agents and Problem Formulation",
+      "is_published": true,
+      "topic_node_ids": [
+        "330001",
+        "330002",
+        "330003",
+        "330004",
+        "330005",
+        "330006"
+      ],
+      "topics": [
+        "Artificial Intelligence",
+        "Rational Agents",
+        "PEAS Descriptions",
+        "Task Environments",
+        "State Spaces",
+        "Problem Formulation"
+      ],
+      "questions": [
+        {
+          "seed_key": "cmsi3300-l1-q1",
+          "question_type": "multiple-choice",
+          "prompt": "A route-planning agent can observe traffic reports but cannot predict accidents. Which behavior is rational?",
+          "snippet": null,
+          "answer_options": [
+            "Choose the route with the best expected travel time using the information it has.",
+            "Always choose the route that will turn out to be fastest.",
+            "Ignore new traffic information after choosing its first route.",
+            "Choose actions randomly so every route is explored equally."
+          ],
+          "answer": "Choose the route with the best expected travel time using the information it has.",
+          "topic_node_ids": [
+            "330002",
+            "330004"
+          ],
+          "topics": [
+            "Rational Agents",
+            "Task Environments"
+          ],
+          "explanation": "Rationality uses available information and expected performance, not perfect knowledge of future events.",
+          "is_ai_generated": true
+        },
+        {
+          "seed_key": "cmsi3300-l1-q2",
+          "question_type": "multiple-choice",
+          "prompt": "In a robot-vacuum PEAS description, which item is a performance measure?",
+          "snippet": null,
+          "answer_options": [
+            "The dirt sensor",
+            "The wheels",
+            "The percentage of floor cleaned while minimizing time and energy",
+            "The rooms in the house"
+          ],
+          "answer": "The percentage of floor cleaned while minimizing time and energy",
+          "topic_node_ids": [
+            "330003"
+          ],
+          "topics": [
+            "PEAS Descriptions"
+          ],
+          "explanation": "A performance measure evaluates success; sensors, actuators, and the environment fill the other PEAS roles.",
+          "is_ai_generated": true
+        }
+      ]
+    },
+    {
+      "seed_key": "cmsi3300-l2",
+      "name": "02 — Uninformed and Heuristic Search",
+      "is_published": true,
+      "topic_node_ids": [
+        "330007",
+        "330008",
+        "330009",
+        "330010",
+        "330011",
+        "330012",
+        "330013"
+      ],
+      "topics": [
+        "Graph Search",
+        "Breadth-First Search",
+        "Uniform-Cost Search",
+        "Heuristic Functions",
+        "Admissible Heuristics",
+        "Consistent Heuristics",
+        "A* Search"
+      ],
+      "questions": [
+        {
+          "seed_key": "cmsi3300-l2-q1",
+          "question_type": "multiple-choice",
+          "prompt": "A search problem has positive but unequal action costs. Which algorithm chooses the frontier node with the smallest accumulated path cost g(n)?",
+          "snippet": null,
+          "answer_options": [
+            "Breadth-first search",
+            "Uniform-cost search",
+            "Depth-first search",
+            "Greedy best-first search"
+          ],
+          "answer": "Uniform-cost search",
+          "topic_node_ids": [
+            "330009",
+            "330007"
+          ],
+          "topics": [
+            "Uniform-Cost Search",
+            "Graph Search"
+          ],
+          "explanation": "Uniform-cost search orders the frontier by accumulated path cost, rather than depth or estimated remaining cost.",
+          "is_ai_generated": true
+        },
+        {
+          "seed_key": "cmsi3300-l2-q2",
+          "question_type": "multiple-choice",
+          "prompt": "The true minimum remaining cost from state s is 5. A heuristic assigns h(s) = 7. What does this show?",
+          "snippet": null,
+          "answer_options": [
+            "The heuristic is admissible.",
+            "The heuristic is consistent on every edge.",
+            "The heuristic overestimates at s, so it is not admissible.",
+            "A* must expand every node."
+          ],
+          "answer": "The heuristic overestimates at s, so it is not admissible.",
+          "topic_node_ids": [
+            "330010",
+            "330011",
+            "330013"
+          ],
+          "topics": [
+            "Heuristic Functions",
+            "Admissible Heuristics",
+            "A* Search"
+          ],
+          "explanation": "Admissibility requires h(s) to be at most the true optimal remaining cost for every state.",
+          "is_ai_generated": true
+        }
+      ]
+    },
+    {
+      "seed_key": "cmsi3300-l3",
+      "name": "03 — Adversarial Search and Constraint Satisfaction",
+      "is_published": true,
+      "topic_node_ids": [
+        "330014",
+        "330015",
+        "330016",
+        "330017",
+        "330018",
+        "330019",
+        "330020"
+      ],
+      "topics": [
+        "Adversarial Search",
+        "Minimax",
+        "Alpha-Beta Pruning",
+        "Constraint Satisfaction Problems",
+        "Backtracking Search",
+        "Minimum Remaining Values",
+        "Constraint Propagation"
+      ],
+      "questions": [
+        {
+          "seed_key": "cmsi3300-l3-q1",
+          "question_type": "multiple-choice",
+          "prompt": "A MAX root has two MIN children. The left child has terminal utilities 3 and 5; the right child has 2 and 9. What minimax value does the root receive?",
+          "snippet": null,
+          "answer_options": [
+            "2",
+            "3",
+            "5",
+            "9"
+          ],
+          "answer": "3",
+          "topic_node_ids": [
+            "330015",
+            "330014"
+          ],
+          "topics": [
+            "Minimax",
+            "Adversarial Search"
+          ],
+          "explanation": "The MIN children return 3 and 2. MAX chooses the larger value, 3.",
+          "is_ai_generated": true
+        },
+        {
+          "seed_key": "cmsi3300-l3-q2",
+          "question_type": "multiple-choice",
+          "prompt": "In a constraint satisfaction problem, three unassigned variables have 2, 5, and 1 legal values remaining. Which variable does the minimum-remaining-values heuristic select?",
+          "snippet": null,
+          "answer_options": [
+            "The variable with 5 legal values",
+            "The variable with 2 legal values",
+            "The variable with 1 legal value",
+            "The variable with the alphabetically first name"
+          ],
+          "answer": "The variable with 1 legal value",
+          "topic_node_ids": [
+            "330017",
+            "330019",
+            "330018"
+          ],
+          "topics": [
+            "Constraint Satisfaction Problems",
+            "Minimum Remaining Values",
+            "Backtracking Search"
+          ],
+          "explanation": "MRV selects the most constrained unassigned variable: the one with the fewest remaining legal values.",
+          "is_ai_generated": true
+        }
+      ]
+    },
+    {
+      "seed_key": "cmsi3300-l4",
+      "name": "04 — Knowledge, Logic, and Planning",
+      "is_published": true,
+      "topic_node_ids": [
+        "330021",
+        "330022",
+        "330023",
+        "330024",
+        "330025"
+      ],
+      "topics": [
+        "Propositional Logic",
+        "Logical Entailment",
+        "Resolution Inference",
+        "First-Order Logic",
+        "Classical Planning"
+      ],
+      "questions": [
+        {
+          "seed_key": "cmsi3300-l4-q1",
+          "question_type": "multiple-choice",
+          "prompt": "A knowledge base contains P and the implication P -> Q. Which statement is logically entailed?",
+          "snippet": null,
+          "answer_options": [
+            "Q",
+            "not Q",
+            "not P",
+            "P and not Q"
+          ],
+          "answer": "Q",
+          "topic_node_ids": [
+            "330021",
+            "330022"
+          ],
+          "topics": [
+            "Propositional Logic",
+            "Logical Entailment"
+          ],
+          "explanation": "Every model that satisfies P and P -> Q must also satisfy Q.",
+          "is_ai_generated": true
+        },
+        {
+          "seed_key": "cmsi3300-l4-q2",
+          "question_type": "multiple-choice",
+          "prompt": "A planning action has precondition at(A) and effects not at(A), at(B). In a state where at(A) is false, can classical planning apply that action?",
+          "snippet": null,
+          "answer_options": [
+            "Yes, because its effects can create at(B).",
+            "Yes, because preconditions are only preferences.",
+            "No, because the precondition is not satisfied.",
+            "Only if the action is the final step of the plan."
+          ],
+          "answer": "No, because the precondition is not satisfied.",
+          "topic_node_ids": [
+            "330025",
+            "330021"
+          ],
+          "topics": [
+            "Classical Planning",
+            "Propositional Logic"
+          ],
+          "explanation": "An action is applicable only when its preconditions hold in the current state.",
+          "is_ai_generated": true
+        }
+      ]
+    },
+    {
+      "seed_key": "cmsi3300-l5",
+      "name": "05 — Probability and Bayesian Networks",
+      "is_published": true,
+      "topic_node_ids": [
+        "330026",
+        "330027",
+        "330028",
+        "330029",
+        "330030",
+        "330031"
+      ],
+      "topics": [
+        "Random Variables",
+        "Conditional Probability",
+        "Bayes’ Rule",
+        "Conditional Independence",
+        "Bayesian Networks",
+        "Probabilistic Inference"
+      ],
+      "questions": [
+        {
+          "seed_key": "cmsi3300-l5-q1",
+          "question_type": "multiple-choice",
+          "prompt": "A condition affects 1% of people. A test is positive for 90% of people with the condition and 10% of people without it. Approximately what is P(condition | positive)?",
+          "snippet": null,
+          "answer_options": [
+            "1%",
+            "8.3%",
+            "90%",
+            "99%"
+          ],
+          "answer": "8.3%",
+          "topic_node_ids": [
+            "330028",
+            "330027"
+          ],
+          "topics": [
+            "Bayes’ Rule",
+            "Conditional Probability"
+          ],
+          "explanation": "Bayes: 0.90*0.01 / (0.90*0.01 + 0.10*0.99) = 0.009/0.108, about 8.3%.",
+          "is_ai_generated": true
+        },
+        {
+          "seed_key": "cmsi3300-l5-q2",
+          "question_type": "multiple-choice",
+          "prompt": "A Bayesian network is the fork C -> A and C -> B, with no other edges. Which conditional independence does the graph encode?",
+          "snippet": null,
+          "answer_options": [
+            "A and B are always independent without observing C.",
+            "A and B are independent given C.",
+            "A and C are independent given B.",
+            "All three variables are mutually independent."
+          ],
+          "answer": "A and B are independent given C.",
+          "topic_node_ids": [
+            "330030",
+            "330029"
+          ],
+          "topics": [
+            "Bayesian Networks",
+            "Conditional Independence"
+          ],
+          "explanation": "Conditioning on the common cause C blocks the only path between A and B.",
+          "is_ai_generated": true
+        }
+      ]
+    },
+    {
+      "seed_key": "cmsi3300-l6",
+      "name": "06 — Machine Learning and Neural Networks",
+      "is_published": true,
+      "topic_node_ids": [
+        "330032",
+        "330033",
+        "330034",
+        "330035",
+        "330036",
+        "330037",
+        "330038"
+      ],
+      "topics": [
+        "Supervised Learning",
+        "Training, Validation, and Test Sets",
+        "Loss Functions",
+        "Gradient Descent",
+        "Logistic Regression",
+        "Neural Networks",
+        "Overfitting and Regularization"
+      ],
+      "questions": [
+        {
+          "seed_key": "cmsi3300-l6-q1",
+          "question_type": "multiple-choice",
+          "prompt": "You standardize features before training a classifier. Which procedure avoids leaking information from the test set?",
+          "snippet": null,
+          "answer_options": [
+            "Fit the scaler on the full dataset before splitting.",
+            "Fit separate scalers to the training and test sets.",
+            "Fit the scaler on the training set and reuse it unchanged on validation and test data.",
+            "Tune the scaler using the final test accuracy."
+          ],
+          "answer": "Fit the scaler on the training set and reuse it unchanged on validation and test data.",
+          "topic_node_ids": [
+            "330033",
+            "330032"
+          ],
+          "topics": [
+            "Training, Validation, and Test Sets",
+            "Supervised Learning"
+          ],
+          "explanation": "Preprocessing parameters must be learned from training data, then applied unchanged to held-out examples.",
+          "is_ai_generated": true
+        },
+        {
+          "seed_key": "cmsi3300-l6-q2",
+          "question_type": "multiple-choice",
+          "prompt": "For a parameter theta = 2, the loss gradient is 3 and the learning rate is 0.1. What is theta after one gradient-descent step?",
+          "snippet": null,
+          "answer_options": [
+            "1.7",
+            "2.3",
+            "0.6",
+            "3.0"
+          ],
+          "answer": "1.7",
+          "topic_node_ids": [
+            "330035",
+            "330034"
+          ],
+          "topics": [
+            "Gradient Descent",
+            "Loss Functions"
+          ],
+          "explanation": "Gradient descent subtracts learning_rate * gradient: 2 - 0.1*3 = 1.7.",
+          "is_ai_generated": true
+        }
+      ]
+    },
+    {
+      "seed_key": "cmsi3300-l7",
+      "name": "07 — Markov Decision Processes and Reinforcement Learning",
+      "is_published": true,
+      "topic_node_ids": [
+        "330039",
+        "330040",
+        "330041",
+        "330042",
+        "330043",
+        "330044",
+        "330045"
+      ],
+      "topics": [
+        "Reinforcement Learning",
+        "Markov Decision Processes",
+        "Policies",
+        "Bellman Equations",
+        "Value Iteration",
+        "Q-Learning",
+        "Exploration and Exploitation"
+      ],
+      "questions": [
+        {
+          "seed_key": "cmsi3300-l7-q1",
+          "question_type": "multiple-choice",
+          "prompt": "A Bellman backup uses immediate reward 2, discount factor 0.9, and expected best successor value 5. What is the backed-up value?",
+          "snippet": null,
+          "answer_options": [
+            "2",
+            "4.5",
+            "6.5",
+            "7"
+          ],
+          "answer": "6.5",
+          "topic_node_ids": [
+            "330042",
+            "330040"
+          ],
+          "topics": [
+            "Bellman Equations",
+            "Markov Decision Processes"
+          ],
+          "explanation": "The backup is reward + discount * expected successor value: 2 + 0.9*5 = 6.5.",
+          "is_ai_generated": true
+        },
+        {
+          "seed_key": "cmsi3300-l7-q2",
+          "question_type": "multiple-choice",
+          "prompt": "In Q-learning, Q(s,a) = 4, learning rate alpha = 0.5, reward r = 2, discount gamma = 0.9, and max_a Q(s′,a) = 6. What is the updated Q(s,a)?",
+          "snippet": null,
+          "answer_options": [
+            "3.7",
+            "4.0",
+            "5.7",
+            "7.4"
+          ],
+          "answer": "5.7",
+          "topic_node_ids": [
+            "330044",
+            "330042"
+          ],
+          "topics": [
+            "Q-Learning",
+            "Bellman Equations"
+          ],
+          "explanation": "The target is 2 + 0.9*6 = 7.4. The update is 4 + 0.5*(7.4 - 4) = 5.7.",
+          "is_ai_generated": true
+        }
+      ]
+    }
+  ]
+}

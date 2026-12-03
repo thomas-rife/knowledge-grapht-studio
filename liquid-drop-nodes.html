@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid drop nodes</title>
+<style>
+  :root {
+    --bg: #f8f7f3;
+    --surface: #ffffff;
+    --border: rgba(0, 0, 0, 0.12);
+    --border-accent: #378add;
+    --text: #1f1e1d;
+    --text-secondary: #6b6a65;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1d1d1c;
+      --surface: #2a2a28;
+      --border: rgba(255, 255, 255, 0.14);
+      --border-accent: #85b7eb;
+      --text: #f1efe8;
+      --text-secondary: #a8a69f;
+    }
+  }
+  body {
+    margin: 0;
+    padding: 24px 16px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .stage { position: relative; max-width: 900px; margin: 0 auto; }
+  canvas {
+    width: 100%;
+    height: 360px;
+    display: block;
+    border-radius: 12px;
+    touch-action: none;
+    cursor: grab;
+  }
+  /* Labels are plain HTML layered over the canvas so text stays crisp and never refracts */
+  .labels { position: absolute; inset: 0; pointer-events: none; }
+  .label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    white-space: nowrap;
+    font-size: 12px;
+    line-height: 1;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    display: flex;
+    gap: 6px;
+    will-change: transform;
+  }
+  .label.selected { border-color: var(--border-accent); font-weight: 500; }
+  .label .pct { color: var(--text-secondary); }
+  .controls {
+    max-width: 900px;
+    margin: 16px auto 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .controls label { color: var(--text-secondary); min-width: 220px; }
+  .controls input { flex: 1; }
+  .controls output { font-weight: 500; min-width: 44px; }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <canvas id="canvas"></canvas>
+  <div class="labels" id="labels"></div>
+</div>
+<div class="controls">
+  <label for="mastery" id="masteryLabel">Mastery</label>
+  <input type="range" id="mastery" min="0" max="100" step="1">
+  <output id="masteryOut"></output>
+</div>
+
+<script>
+// ---------- Example data: in the app this comes from the instructor's graph ----------
+// x, y are fractions of the canvas size (the instructor's layout); r is the drop radius in px.
+const TOPICS = [
+  { label: 'Autoencoders',         x: 0.16, y: 0.36, r: 40, mastery: 35 },
+  { label: 'Contrastive learning', x: 0.42, y: 0.58, r: 48, mastery: 60 },
+  { label: 'Word embeddings',      x: 0.66, y: 0.32, r: 44, mastery: 85 },
+  { label: 'PMI',                  x: 0.86, y: 0.62, r: 34, mastery: 15 },
+];
+const MAX_NODES = 4; // must match the array sizes in the shader
+
+// ---------- Shaders ----------
+const vertexSrc = `
+attribute vec2 a;
+void main() { gl_Position = vec4(a, 0.0, 1.0); }
+`;
+
+const fragmentSrc = `
+precision highp float;
+uniform vec2  uRes;          // canvas size in device pixels
+uniform vec3  uB[${MAX_NODES}]; // each drop: x, y, radius (device pixels, top-left origin)
+uniform float uM[${MAX_NODES}]; // each drop's mastery, 0..1
+uniform float uDark;         // 1.0 in dark mode
+uniform float uDpr;          // device pixel ratio
+
+// Metaball field: each drop contributes a smooth bump that falls to 0 at 1.7x its radius.
+// Bumps add together, so nearby drops bulge toward each other and merge.
+float field(vec2 p) {
+  float f = 0.0;
+  for (int i = 0; i < ${MAX_NODES}; i++) {
+    vec2 d = p - uB[i].xy;
+    float R = uB[i].z * 1.7;
+    float q = max(0.0, 1.0 - dot(d, d) / (R * R));
+    f += q * q;
+  }
+  return f;
+}
+
+// Mastery at a point: average of each drop's mastery, weighted by its contribution.
+// Merged drops blend their tints smoothly.
+float mastery(vec2 p) {
+  float s = 0.0, w = 0.0;
+  for (int i = 0; i < ${MAX_NODES}; i++) {
+    vec2 d = p - uB[i].xy;
+    float R = uB[i].z * 1.7;
+    float q = max(0.0, 1.0 - dot(d, d) / (R * R));
+    q *= q;
+    s += q * uM[i];
+    w += q;
+  }
+  return w > 0.0 ? s / w : 0.0;
+}
+
+// Background "table": dot grid plus faint ruled lines, so refraction is visible.
+vec3 background(vec2 p) {
+  vec2 g = mod(p, 24.0 * uDpr) - 12.0 * uDpr;
+  float dotMask = smoothstep(2.4 * uDpr, 1.2 * uDpr, length(g));
+  vec3 base = mix(vec3(0.972, 0.966, 0.95), vec3(0.115, 0.115, 0.11), uDark);
+  vec3 ink  = mix(vec3(0.74, 0.73, 0.69),  vec3(0.36, 0.36, 0.34),  uDark);
+  float line = smoothstep(1.2 * uDpr, 0.0, abs(mod(p.y, 96.0 * uDpr) - 48.0 * uDpr)) * 0.6;
+  return mix(mix(base, ink, dotMask), ink, line);
+}
+
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y); // flip to top-left origin
+  const float THRESHOLD = 0.43; // field value at the drop's edge
+  float f = field(p);
+  vec3 col = background(p);
+
+  // Soft contact shadow: sample the field slightly above and darken outside the drop.
+  float fShadow = field(p - vec2(0.0, 14.0 * uDpr));
+  float shadow = smoothstep(0.15, 0.6, fShadow) * (1.0 - smoothstep(THRESHOLD - 0.02, THRESHOLD + 0.02, f)) * 0.16;
+  col *= 1.0 - shadow;
+
+  if (f > THRESHOLD - 0.05) {
+    // Surface normal from the field's gradient: flat on top, steep at the edges.
+    float e = 1.0;
+    vec2 grad = vec2(
+      field(p + vec2(e, 0.0)) - field(p - vec2(e, 0.0)),
+      field(p + vec2(0.0, e)) - field(p - vec2(0.0, e))
+    ) / (2.0 * e);
+    vec3 n = normalize(vec3(-grad * 110.0 * uDpr, 1.0));
+
+    float inside = smoothstep(THRESHOLD - 0.015, THRESHOLD + 0.015, f); // anti-aliased edge
+
+    // Refraction: look up the background at an offset along the normal.
+    vec3 refracted = background(p + n.xy * 34.0 * uDpr);
+
+    // Tint by mastery: nearly clear glass when low, deep teal when high.
+    float m = mastery(p);
+    vec3 tint = mix(vec3(0.62, 0.86, 0.78), vec3(0.06, 0.48, 0.36), m);
+    refracted = mix(refracted, refracted * (tint * 0.7 + 0.35) + tint * 0.15, mix(0.12, 0.85, m));
+
+    // Specular highlight (light from the top left) and a Fresnel rim.
+    vec3 L = normalize(vec3(-0.45, -0.6, 0.75));
+    vec3 H = normalize(L + vec3(0.0, 0.0, 1.0));
+    float spec = pow(max(dot(n, H), 0.0), 80.0);
+    float rim = pow(1.0 - n.z, 2.5);
+
+    vec3 glass = refracted + spec * 0.95 + rim * vec3(0.55, 0.75, 0.68) * 0.5;
+    glass = mix(glass, glass * 0.85, smoothstep(0.6, 1.0, 1.0 - n.z) * 0.4); // darken the edge slightly
+    col = mix(col, glass, inside);
+  }
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+// ---------- WebGL setup ----------
+const canvas = document.getElementById('canvas');
+const gl = canvas.getContext('webgl', { antialias: true });
+
+function compile(type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
+  return s;
+}
+const program = gl.createProgram();
+gl.attachShader(program, compile(gl.VERTEX_SHADER, vertexSrc));
+gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragmentSrc));
+gl.linkProgram(program);
+gl.useProgram(program);
+
+// One full-screen quad; the fragment shader does all the drawing.
+const buf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+const aLoc = gl.getAttribLocation(program, 'a');
+gl.enableVertexAttribArray(aLoc);
+gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
+
+const u = name => gl.getUniformLocation(program, name);
+const uRes = u('uRes'), uB = u('uB'), uM = u('uM'), uDark = u('uDark'), uDpr = u('uDpr');
+
+let dpr = 1, W = 0, H = 0;
+function resize() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2); // cap for performance on high-DPI screens
+  W = canvas.clientWidth;
+  H = canvas.clientHeight;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  gl.viewport(0, 0, canvas.width, canvas.height);
+}
+resize();
+window.addEventListener('resize', resize);
+
+const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+// ---------- Nodes and labels ----------
+const labelsEl = document.getElementById('labels');
+const nodes = TOPICS.map(t => {
+  const el = document.createElement('div');
+  el.className = 'label';
+  el.innerHTML = `<span>${t.label}</span><span class="pct"></span>`;
+  labelsEl.appendChild(el);
+  return {
+    ...t,
+    px: t.x * W, py: t.y * H,   // current position (px)
+    vx: 0, vy: 0,               // velocity
+    labelX: t.x * W,            // smoothed label position
+    el, pctEl: el.querySelector('.pct'),
+  };
+});
+
+// ---------- Selection and mastery slider ----------
+let selected = 1;
+const slider = document.getElementById('mastery');
+const sliderOut = document.getElementById('masteryOut');
+const sliderLabel = document.getElementById('masteryLabel');
+
+function updateSelection() {
+  const n = nodes[selected];
+  slider.value = n.mastery;
+  sliderOut.textContent = n.mastery + '%';
+  sliderLabel.textContent = 'Mastery: ' + n.label.toLowerCase();
+  nodes.forEach((m, i) => m.el.classList.toggle('selected', i === selected));
+}
+slider.addEventListener('input', () => {
+  nodes[selected].mastery = +slider.value;
+  sliderOut.textContent = slider.value + '%';
+});
+updateSelection();
+
+// ---------- Dragging: nothing is saved; drops spring back on release ----------
+let pointer = null, dragging = -1;
+function toLocal(e) {
+  const b = canvas.getBoundingClientRect();
+  return { x: e.clientX - b.left, y: e.clientY - b.top };
+}
+canvas.addEventListener('pointerdown', e => {
+  const p = toLocal(e);
+  let best = -1, bestDist = Infinity;
+  nodes.forEach((n, i) => {
+    const d = Math.hypot(n.px - p.x, n.py - p.y);
+    if (d < n.r * 1.3 && d < bestDist) { bestDist = d; best = i; }
+  });
+  if (best >= 0) {
+    dragging = best;
+    selected = best;
+    updateSelection();
+    pointer = p;
+    canvas.setPointerCapture(e.pointerId);
+    canvas.style.cursor = 'grabbing';
+  }
+});
+canvas.addEventListener('pointermove', e => { pointer = toLocal(e); });
+function release() { dragging = -1; canvas.style.cursor = 'grab'; }
+canvas.addEventListener('pointerup', release);
+canvas.addEventListener('pointercancel', release);
+
+// ---------- Animation loop ----------
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const start = performance.now();
+
+function frame(now) {
+  const t = (now - start) / 1000;
+  const blobs = [], masteries = [];
+
+  nodes.forEach((n, i) => {
+    // Home position is always the instructor's layout, plus a gentle idle drift.
+    const drift = reduceMotion ? 0 : 1;
+    let tx = n.x * W + Math.sin(t * 0.7 + i * 2) * 5 * drift;
+    let ty = n.y * H + Math.cos(t * 0.6 + i) * 4 * drift;
+    if (dragging === i && pointer) { tx = pointer.x; ty = pointer.y; }
+
+    // Damped spring: stiff and heavily damped while dragging, looser and bouncier on release.
+    const k = dragging === i ? 0.2 : 0.07;
+    const damping = dragging === i ? 0.55 : 0.85;
+    n.vx = (n.vx + (tx - n.px) * k) * damping;
+    n.vy = (n.vy + (ty - n.py) * k) * damping;
+    n.px += n.vx;
+    n.py += n.vy;
+
+    const breathe = reduceMotion ? 1 : 1 + 0.02 * Math.sin(t * 2 + i);
+    blobs.push(n.px * dpr, n.py * dpr, n.r * dpr * breathe);
+    masteries.push(n.mastery / 100);
+    n.pctEl.textContent = n.mastery + '%';
+  });
+
+  // Labels sit below each drop; push overlapping labels apart horizontally.
+  const placed = nodes.map(n => ({ n, x: n.px, y: n.py + n.r + 14, w: n.el.offsetWidth }));
+  for (let pass = 0; pass < 4; pass++) {
+    for (let a = 0; a < placed.length; a++) {
+      for (let b = a + 1; b < placed.length; b++) {
+        const A = placed[a], B = placed[b];
+        const overlap = (A.w + B.w) / 2 + 6 - Math.abs(A.x - B.x);
+        if (overlap > 0 && Math.abs(A.y - B.y) < 28) {
+          const dir = A.x < B.x ? -1 : 1;
+          A.x += dir * overlap / 2;
+          B.x -= dir * overlap / 2;
+        }
+      }
+    }
+  }
+  placed.forEach(o => {
+    o.n.labelX += (o.x - o.n.labelX) * 0.25; // smooth the movement
+    const x = Math.max(4, Math.min(W - o.w - 4, o.n.labelX - o.w / 2));
+    o.n.el.style.transform = `translate(${x.toFixed(1)}px, ${o.y.toFixed(1)}px)`;
+  });
+
+  gl.uniform2f(uRes, canvas.width, canvas.height);
+  gl.uniform3fv(uB, new Float32Array(blobs));
+  gl.uniform1fv(uM, new Float32Array(masteries));
+  gl.uniform1f(uDark, darkQuery.matches ? 1 : 0);
+  gl.uniform1f(uDpr, dpr);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

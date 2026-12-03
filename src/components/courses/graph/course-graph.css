@@ -1,0 +1,426 @@
+/* Graph surface, topic emphasis, controls, and reduced-motion styling. */
+.instructor-graph-section {
+  margin: 0;
+  scroll-margin-top: 100px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.instructor-graph-canvas {
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  /* Glass needs something behind it: two faint light tints over a slightly darker ground.
+     They stay fixed to the panel (like a light source) while the graph pans. */
+  background:
+    radial-gradient(circle at 14% 8%, #d6eaf8f2, #d6eaf800 42%),
+    radial-gradient(circle at 88% 92%, #b5e2e399, #b5e2e300 44%),
+    #e7edf5;
+}
+.instructor-graph-section .section-heading {
+  margin-bottom: 13px;
+}
+.instructor-graph-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 130px;
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.instructor-graph-topic {
+  position: relative;
+  width: 160px;
+  min-height: 126px;
+  padding-top: 96px;
+  color: var(--ink);
+  font: 400 11px/1.45 var(--sans);
+  text-align: center;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.instructor-graph-bubble {
+  position: absolute;
+  /* Inline geometry comes from the same DROP_CENTER / DROP_RADIUS as WebGL. */
+}
+.instructor-graph-drop {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  /* A glossy liquid drop: specular highlight, mastery colour (--drop), darker rim. */
+  --drop: #b9ddff;
+  border: 1px solid #ffffffbf;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 27%, #fffffff2 0%, #fff0 32%),
+    radial-gradient(circle at 50% 58%, var(--drop) 0%, var(--drop) 52%, color-mix(in srgb, var(--drop) 70%, #0f3557) 100%);
+  /* The darker rim comes from the gradient; one small outer shadow keeps the paint cheap. */
+  box-shadow: 0 6px 10px -6px color-mix(in srgb, color-mix(in srgb, var(--drop) 50%, #0f3557) 55%, transparent);
+}
+.instructor-graph-topic-label {
+  position: relative;
+  text-wrap: balance;
+  display: inline-block;
+  max-width: 160px;
+  padding: 5px 11px;
+  /* Frosted pill. */
+  border: 1px solid white;
+  border-radius: 16px;
+  background: #ffffffbd;
+  box-shadow: inset 0 0 0 1px #96b9d738, 0 2px 4px -2px #0f355729;
+}
+.instructor-graph-topic .react-flow__handle {
+  width: 4px;
+  height: 4px;
+  opacity: 0;
+  pointer-events: none;
+}
+.instructor-graph-topic .react-flow__handle-top {
+  top: 4px;
+}
+.instructor-graph-topic .react-flow__handle-bottom {
+  top: 80px;
+  bottom: auto;
+}
+.instructor-graph-liquid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.instructor-graph-liquid[hidden] {
+  display: none;
+}
+.instructor-graph-canvas [data-liquid-nodes="on"] .instructor-graph-drop {
+  opacity: 0;
+}
+.instructor-graph-canvas [data-liquid-nodes="on"] .react-flow__background {
+  visibility: hidden;
+}
+.instructor-graph-canvas .react-flow__controls {
+  box-shadow: 0 1px 5px #23375418;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.instructor-graph-canvas .react-flow__edge-path {
+  stroke: #8b9db6;
+  stroke-width: 1.5;
+  /* Keep links a constant on-screen width; at fit-all zoom they would otherwise vanish. */
+  vector-effect: non-scaling-stroke;
+}
+.instructor-graph-section>.section-heading {
+  flex-shrink: 0;
+  min-height: 28px;
+}
+.instructor-graph-section .instructor-graph-message {
+  flex: 1;
+}
+.instructor-graph-topic {
+  color: var(--ink);
+}
+.instructor-graph-canvas .react-flow__node,.instructor-graph-canvas .react-flow__edge {
+  transition: opacity .24s ease;
+}
+.instructor-graph-canvas .topic-dimmed {
+  /* Adjust DIMMED_TOPIC_OPACITY in src/lib/graph/liquid-drops.ts. */
+  opacity: var(--graph-unfocused-opacity);
+}
+.instructor-graph-canvas .topic-highlighted .instructor-graph-topic-label,
+.lesson-topic-tags[data-graph-active="true"] .lesson-topic-tag:not(:disabled):is(:hover, :focus-visible),
+.practice-topic-row:is(:hover, :focus-visible, .is-active) {
+  border-color: var(--select-300);
+  background: var(--select-50);
+  color: var(--select-900);
+  box-shadow: 0 0 15px color-mix(in srgb, var(--select-300) 19%, transparent);
+}
+.instructor-graph-halo {
+  position: absolute;
+  /* Expand evenly around the bubble rather than positioning against the label. */
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--select-100);
+  box-shadow: 0 0 24px 6px color-mix(in srgb, var(--select-300) 21%, transparent);
+  opacity: 0;
+  transition: opacity .24s ease;
+  pointer-events: none;
+}
+.instructor-graph-canvas .topic-highlighted .instructor-graph-halo {
+  opacity: 1;
+}
+.instructor-graph-topic-label {
+  transition: background-color .24s ease, border-color .24s ease, box-shadow .24s ease, color .24s ease;
+}
+.instructor-graph-canvas .topic-edge-dimmed {
+  opacity: .25;
+}
+.instructor-graph-canvas .react-flow__controls {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+.instructor-graph-canvas .react-flow__controls-button {
+  border: 0;
+  border-right: 1px solid var(--line);
+  height: 34px;
+  width: 32px;
+  color: var(--select-700);
+}
+.instructor-graph-canvas .react-flow__controls-button:hover {
+  background: var(--select-100);
+}
+.instructor-graph-canvas .graph-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 12px;
+  border: 1px solid white;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffffffe6, #ffffffa8);
+  box-shadow: inset 0 0 0 1px #96b9d747, 0 4px 14px -6px #0f355740;
+  overflow: hidden;
+  box-shadow: 0 1px 5px #23375418;
+}
+.instructor-graph-canvas .graph-all-topics {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: 34px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  background: white;
+  color: var(--select-700);
+  font: 400 12px/1.4 var(--sans);
+  white-space: nowrap;
+}
+.instructor-graph-canvas .graph-all-topics:hover {
+  background: var(--select-100);
+}
+.instructor-graph-canvas .graph-toolbar .graph-zoom-controls {
+  position: static;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.instructor-graph-canvas .graph-toolbar .react-flow__controls-button:last-child {
+  border-right: 0;
+}
+.instructor-graph-canvas .graph-all-topics svg {
+  max-width: none;
+  max-height: none;
+  fill: none;
+}
+@media(prefers-reduced-motion:reduce) {
+  .instructor-graph-canvas .react-flow__node,.instructor-graph-canvas .react-flow__edge,.instructor-graph-halo,.instructor-graph-topic-label {
+    transition: none;
+  }
+}
+@media(max-width:900px) {
+  .course-study-map>.instructor-graph-section {
+    order: 0;
+    height: 68vh;
+    height: 68dvh;
+    min-height: 340px;
+  }
+}
+
+/* A lesson's topics lead; prerequisites remain readable context. */
+.topic-lesson-owned .instructor-graph-topic-label {
+  font-size: 13px;
+  font-weight: 400;
+}
+.topic-prerequisite .instructor-graph-topic-label {
+  font-size: 11px;
+  font-weight: 400;
+}
+.instructor-graph-canvas [data-layout-pending="true"] .react-flow__viewport {
+  visibility: hidden;
+}
+
+.is-lesson-topic .instructor-graph-topic-label {
+  font-weight: 400;
+}
+.graph-lesson {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  /* Frosted glass: translucent gradient, bright edge, faint blue inner line, deep soft shadow.
+     Faked with gradients (no backdrop-filter) so zooming stays cheap. */
+  border: 1px solid #fffffff2;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #ffffffe0 0%, #ffffff9c 100%);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px #96b9d74d, 0 1px 2px #0f35570f, 0 10px 18px -10px #0f35573d;
+  cursor: pointer;
+  transition: border-color .24s ease, box-shadow .24s ease, background-color .24s ease;
+}
+.graph-lesson-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  color: inherit;
+  text-align: center;
+  font-family: var(--sans);
+}
+.graph-lesson-label {
+  display: block;
+  max-width: 100%;
+  white-space: normal;
+  /* Break between words; only split a word when it cannot fit on a line. */
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: auto;
+  text-wrap: balance;
+  font-weight: 400;
+  line-height: 1.3;
+}
+/* Topic count straddles the card's top-right corner: half inside, half outside. */
+.graph-lesson-count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  transform: translate(35%, -50%);
+  min-width: 1.9em;
+  padding: .25em .6em;
+  border: .1em solid #ffffffd9;
+  border-radius: 999px;
+  /* Deeper than --select-500 so the white count reads clearly. */
+  background: linear-gradient(180deg, #3a8ccd 0%, #22669d 100%);
+  color: white;
+  box-shadow: 0 4px 10px -3px #1f5f9680, inset 0 1px 0 #ffffff66;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.graph-lesson-expanded {
+  border-radius: 28px;
+  background: linear-gradient(180deg, #ffffffa8 0%, #ffffff5c 100%);
+  box-shadow: inset 0 0 0 1px #96b9d74d, 0 1px 2px #0f35570d, 0 14px 24px -14px #0f355740;
+  cursor: default;
+}
+.graph-lesson-expanded .graph-lesson-label {
+  font-weight: 600;
+  color: var(--select-900);
+}
+.graph-lesson-expanded .graph-lesson-header {
+  height: auto;
+  align-items: flex-start;
+}
+/* Lessons dated after today, and topics only they teach. The drop is dimmed via its emphasis. */
+.topic-upcoming:not(.topic-highlighted) :is(.graph-lesson, .instructor-graph-topic-label) {
+  filter: grayscale(1);
+}
+.topic-highlighted .graph-lesson {
+  border-color: var(--select-300);
+  box-shadow: 0 0 0 1px var(--select-300), 0 0 14px #8ec3e84d, 0 10px 18px -10px #0f35573d;
+}
+.graph-zoom-hint {
+  font-size: 12px;
+  color: var(--select-700);
+  background: linear-gradient(180deg, #ffffffe6, #ffffffa8);
+  border: 1px solid white;
+  box-shadow: inset 0 0 0 1px #96b9d747, 0 4px 14px -6px #0f355740;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+/* Keep an enlarged label centered on its bubble as zoom shrinks the map. */
+.instructor-graph-topic-label {
+  display: block;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Retain edge anchors without drawing connection dots on lesson cards. */
+.graph-lesson > .react-flow__handle {
+  opacity: 0;
+  pointer-events: none;
+  width: 4px;
+  height: 4px;
+}
+
+.topic-graph[data-layout-pending="false"] .react-flow__viewport,
+.lesson-overview[data-layout-pending="false"] .react-flow__viewport {
+  animation: graph-ready .32s ease-out;
+}
+.lesson-overview[data-moving] .react-flow__viewport {
+  will-change: transform;
+}
+@keyframes graph-ready { from { opacity: 0; } to { opacity: 1; } }
+@media(prefers-reduced-motion:reduce) {
+  .topic-graph[data-layout-pending="false"] .react-flow__viewport,
+  .lesson-overview[data-layout-pending="false"] .react-flow__viewport { animation: none; }
+}
+
+/* Overview and lesson graph share the canvas; the outgoing one fades out on top. */
+.graph-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.graph-full-switch {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 6;
+  height: 36px;
+  margin: 0;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 1px 5px #23375418;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.graph-full-switch:hover { background: var(--select-50); }
+/* Only the outgoing view fades, on top; the incoming view is already fully drawn beneath it,
+   so mid-transition is never half-transparent. */
+.graph-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+}
+.graph-layer.is-leaving {
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .42s ease;
+}
+/* Prepared off-screen (incoming) or kept mounted for later (the overview). */
+.graph-layer.is-pending,
+.graph-layer.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+@media(prefers-reduced-motion:reduce) {
+  .graph-layer { transition: none; }
+}

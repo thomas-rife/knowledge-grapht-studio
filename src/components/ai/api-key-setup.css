@@ -1,0 +1,48 @@
+.ai-key-guide {
+  border: 1px solid var(--select-100);
+  border-radius: 8px;
+  background: var(--select-50);
+  padding: 16px;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.ai-key-guide ol {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 12px 0;
+  padding-left: 20px;
+}
+.ai-key-guide a {
+  color: var(--select-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ai-key-guide a svg {
+  vertical-align: middle;
+}
+.ai-key-guide-hint {
+  font-size: 11px;
+}
+.ai-gemini-disclosure {
+  margin-top: 0;
+}
+.ai-gemini-disclosure p + p {
+  margin-top: 8px;
+}
+
+.ai-key-check-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--select-700);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.ai-key-check-status small {
+  flex-basis: 100%;
+  color: var(--ink);
+  font-size: 11px;
+}

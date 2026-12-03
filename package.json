@@ -1,0 +1,37 @@
+{
+  "name": "knowledge-grapht-studio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "postinstall": "node scripts/prepare-pdf-viewer.cjs",
+    "predev": "node scripts/prepare-pdf-viewer.cjs",
+    "prebuild": "node scripts/prepare-pdf-viewer.cjs",
+    "dev": "next dev --hostname 127.0.0.1 --port 3001",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 3001",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aws-crypto/sha256-js": "^5.2.0",
+    "@huggingface/tokenizers": "0.2.0",
+    "@napi-rs/canvas": "^0.1.99",
+    "@supabase/supabase-js": "2.83.0",
+    "@xyflow/react": "^12.8.2",
+    "elkjs": "^0.12.1",
+    "marked": "15.0.12",
+    "next": "15.5.19",
+    "pdfjs-dist": "^5.6.205",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.21",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "nanoid": "3.3.18",
+    "use-sync-external-store": "1.5.0"
+  }
+}

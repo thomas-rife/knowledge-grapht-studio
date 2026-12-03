@@ -1,0 +1,89 @@
+<div id="lecturn-navigation-options">
+<style>
+#lecturn-navigation-options{--ln-bg:light-dark(#f7f7f8,#202225);--ln-panel:light-dark(#fff,#282b2f);--ln-text:light-dark(#292d32,#eeeef0);--ln-secondary:light-dark(#5d626a,#bbc0c9);--ln-line:light-dark(#e2e4e7,#42464d);--ln-active:light-dark(#e9ece8,#39443a);--ln-accent:light-dark(#a85735,#efa17e);font-family:system-ui,sans-serif;color:var(--ln-text)}
+#lecturn-navigation-options .stage{height:465px;padding:16px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+#lecturn-navigation-options .window{height:425px;width:100%;background:var(--ln-bg);border:1px solid var(--ln-line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+#lecturn-navigation-options .chrome{padding:16px 20px;border-bottom:1px solid var(--ln-line);display:flex;align-items:center;gap:18px;min-height:57px;box-sizing:border-box}
+#lecturn-navigation-options .logo{font-weight:500;letter-spacing:-.5px;display:flex;gap:7px;align-items:center}
+#lecturn-navigation-options .logo i{color:var(--ln-accent)}
+#lecturn-navigation-options .chrome .spacer{flex:1}
+#lecturn-navigation-options .inside{display:flex;flex:1;min-height:0}
+#lecturn-navigation-options .sidebar{width:235px;flex-shrink:0;padding:16px 12px;border-right:1px solid var(--ln-line);box-sizing:border-box;background:var(--ln-bg)}
+#lecturn-navigation-options .sidebar.rail{width:84px;display:flex;align-items:center;flex-direction:column;gap:12px;padding:18px 8px}
+#lecturn-navigation-options button,#lecturn-navigation-options select{font:inherit;color:var(--ln-text);background:transparent;border:0;cursor:var(--cursor-interaction,pointer)}
+#lecturn-navigation-options button{display:flex;align-items:center;gap:10px;text-align:left;border-radius:7px;padding:10px;width:100%;box-sizing:border-box}
+#lecturn-navigation-options button:hover{background:var(--ln-active)}
+#lecturn-navigation-options button.active{background:var(--ln-active)}
+#lecturn-navigation-options .course-label{display:flex;flex-direction:column;gap:2px}
+#lecturn-navigation-options .course-label small{color:var(--ln-secondary)}
+#lecturn-navigation-options .icon{display:inline-flex;align-items:center;justify-content:center;width:30px;flex-shrink:0}
+#lecturn-navigation-options .course-icon{display:flex;gap:2px;flex-direction:column;align-items:center}
+#lecturn-navigation-options .rail button{justify-content:center;padding:8px 2px}
+#lecturn-navigation-options .rail small{color:var(--ln-secondary)}
+#lecturn-navigation-options hr{border:0;border-top:1px solid var(--ln-line);margin:13px 0}
+#lecturn-navigation-options .rail hr{width:32px;margin:0}
+#lecturn-navigation-options details>summary{display:flex;gap:7px;align-items:center;padding:12px 8px;list-style:none;cursor:var(--cursor-interaction,pointer);color:var(--ln-secondary)}
+#lecturn-navigation-options details:not([open])>summary [data-lucide]{transform:rotate(-90deg)}
+#lecturn-navigation-options .term-picker{width:100%;border:1px solid var(--ln-line);border-radius:7px;padding:10px;margin:0 0 13px;background:var(--ln-panel)}
+#lecturn-navigation-options .header-term{max-width:150px;padding:3px}
+#lecturn-navigation-options .preview{padding:28px;flex:1;min-width:0;background:var(--ln-panel)}
+#lecturn-navigation-options h3{font:inherit;font-weight:500;margin:0 0 22px}
+#lecturn-navigation-options .preview small{color:var(--ln-secondary)}
+#lecturn-navigation-options .preview-row{padding:18px 0;display:flex;gap:12px;border-bottom:1px solid var(--ln-line);align-items:center}
+#lecturn-navigation-options .preview-row div{display:flex;flex-direction:column;gap:5px}
+#lecturn-navigation-options .context{margin-top:28px;display:flex;gap:8px;color:var(--ln-secondary);align-items:center}
+@media(max-width:480px){#lecturn-navigation-options .preview{display:none}#lecturn-navigation-options .sidebar:not(.rail){width:100%;border:0}#lecturn-navigation-options .stage{padding:8px}#lecturn-navigation-options .sidebar.rail{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-content:start}#lecturn-navigation-options .rail hr{display:none}#lecturn-navigation-options .chrome{gap:8px;padding:14px}#lecturn-navigation-options .header-term{max-width:145px}}
+</style>
+<div class="viz-carousel viz-dotted-background" aria-label="Lecturn navigation alternatives">
+<section class="stage" data-variant="Term groups" aria-label="Sidebar with collapsible terms">
+<div class="window"><div class="chrome"><span class="logo"><i data-lucide="library" aria-hidden="true"></i>lecturn.</span><span class="spacer"></span><i data-lucide="search" aria-hidden="true"></i></div><div class="inside"><nav class="sidebar" aria-label="Grouped course navigation"><button type="button" data-course="All courses"><i data-lucide="layout-grid" aria-hidden="true"></i>All courses</button><hr><details open><summary><i data-lucide="chevron-down" aria-hidden="true"></i>Fall 2026</summary><button type="button" class="active" data-course="Unsupervised learning"><span class="icon"><i data-lucide="network" aria-hidden="true"></i></span><span class="course-label">CSE 251U<small>Unsupervised learning</small></span></button><button type="button" data-course="Cognitive systems"><span class="icon"><i data-lucide="brain" aria-hidden="true"></i></span><span class="course-label">CMSI 4320<small>Cognitive systems</small></span></button><button type="button" data-course="Mathematical foundations"><span class="icon"><i data-lucide="sigma" aria-hidden="true"></i></span><span class="course-label">MATH<small>Mathematical foundations</small></span></button></details><details><summary><i data-lucide="chevron-down" aria-hidden="true"></i>Spring 2026</summary><button type="button" data-course="Linear algebra"><i data-lucide="sigma" aria-hidden="true"></i>Linear algebra</button></details></nav><div class="preview"><h3 data-selected>Unsupervised learning</h3><div class="preview-row"><i data-lucide="layers" aria-hidden="true"></i><div>Hierarchical clustering<small>Lecture 07</small></div></div><div class="preview-row"><i data-lucide="layers" aria-hidden="true"></i><div>K-means<small>Lecture 06</small></div></div></div></div></div>
+</section>
+<section class="stage" data-variant="Term switcher" aria-label="Sidebar with a term selector" hidden>
+<div class="window"><div class="chrome"><span class="logo"><i data-lucide="library" aria-hidden="true"></i>lecturn.</span><span class="spacer"></span><i data-lucide="search" aria-hidden="true"></i></div><div class="inside"><nav class="sidebar" aria-label="Term filtered navigation"><label><span class="sr-only">Term</span><select class="term-picker"><option>Fall 2026</option><option>Spring 2026</option><option>All terms</option></select></label><button type="button" data-course="All courses"><i data-lucide="layout-grid" aria-hidden="true"></i>All courses</button><hr><div data-term-courses><button type="button" class="active" data-course="Unsupervised learning"><span class="icon"><i data-lucide="network" aria-hidden="true"></i></span><span class="course-label">CSE 251U<small>Unsupervised learning</small></span></button><button type="button" data-course="Cognitive systems"><span class="icon"><i data-lucide="brain" aria-hidden="true"></i></span><span class="course-label">CMSI 4320<small>Cognitive systems</small></span></button><button type="button" data-course="Mathematical foundations"><span class="icon"><i data-lucide="sigma" aria-hidden="true"></i></span><span class="course-label">MATH<small>Mathematical foundations</small></span></button></div></nav><div class="preview"><h3 data-selected>Unsupervised learning</h3><div class="preview-row"><i data-lucide="layers" aria-hidden="true"></i><div>Hierarchical clustering<small>Lecture 07</small></div></div><div class="context"><i data-lucide="calendar" aria-hidden="true"></i><span data-term-label>Fall 2026</span></div></div></div></div>
+</section>
+<section class="stage" data-variant="Compact rail" aria-label="Compact course icons and a header term selector" hidden>
+<div class="window"><div class="chrome"><span class="logo"><i data-lucide="library" aria-hidden="true"></i>lecturn.</span><span class="spacer"></span><label><span class="sr-only">Term</span><select class="header-term"><option>Fall 2026</option><option>Spring 2026</option><option>All terms</option></select></label></div><div class="inside"><nav class="sidebar rail" aria-label="Compact course navigation"><button type="button" aria-label="All courses" data-course="All courses"><i data-lucide="layout-grid" aria-hidden="true"></i></button><hr><button type="button" class="active" aria-label="CSE 251U Unsupervised learning" data-course="Unsupervised learning"><span class="course-icon"><i data-lucide="network" aria-hidden="true"></i><small>251U</small></span></button><button type="button" aria-label="CMSI 4320 Cognitive systems" data-course="Cognitive systems"><span class="course-icon"><i data-lucide="brain" aria-hidden="true"></i><small>4320</small></span></button><button type="button" aria-label="Mathematical foundations" data-course="Mathematical foundations"><span class="course-icon"><i data-lucide="sigma" aria-hidden="true"></i><small>MATH</small></span></button></nav><div class="preview"><h3 data-selected>Unsupervised learning</h3><div class="preview-row"><i data-lucide="layers" aria-hidden="true"></i><div>Hierarchical clustering<small>Lecture 07</small></div></div><div class="preview-row"><i data-lucide="layers" aria-hidden="true"></i><div>K-means<small>Lecture 06</small></div></div><div class="context"><i data-lucide="calendar" aria-hidden="true"></i><span data-term-label>Fall 2026</span></div></div></div></div>
+</section>
+</div>
+<script>
+(function(){
+ const root=document.getElementById('lecturn-navigation-options');
+ function preview(stage, course){
+  stage.querySelector('[data-selected]').textContent=course;
+  stage.querySelectorAll('.preview-row').forEach(row=>{row.hidden=course!=='Unsupervised learning';row.style.display=row.hidden?'none':'';});
+ }
+ root.querySelectorAll('.stage').forEach(stage=>{ 
+  stage.addEventListener('click',event=>{
+   const button=event.target.closest('button[data-course]');if(!button)return;
+   stage.querySelectorAll('button[data-course]').forEach(item=>item.classList.toggle('active',item===button));
+   preview(stage,button.dataset.course);
+   if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{navigation:stage.dataset.variant,course:button.dataset.course},privateContent:null}).catch(()=>{});
+  });
+  stage.querySelectorAll('select').forEach(select=>select.addEventListener('change',()=>{
+   const term=stage.querySelector('[data-term-label]');if(term)term.textContent=select.value;
+   const courses=stage.querySelector('[data-term-courses]');
+   if(courses){
+    if(!courses.dataset.original)courses.dataset.original=courses.innerHTML;
+    courses.innerHTML=select.value==='Spring 2026'?'<button type="button" data-course="Linear algebra"><span class="icon"><i data-lucide="sigma" aria-hidden="true"></i></span><span class="course-label">MATH<small>Linear algebra</small></span></button>':courses.dataset.original;
+    if(globalThis.lucide)lucide.createIcons();
+   }
+   const rail=stage.querySelector('.rail');
+   if(rail){
+    rail.querySelectorAll('[data-course]').forEach(button=>{button.hidden=select.value==='Spring 2026'&&button.dataset.course!=='All courses'&&button.dataset.course!=='Mathematical foundations';button.style.display=button.hidden?'none':'';});
+   }
+   preview(stage,select.value==='Spring 2026'?'Linear algebra':'Unsupervised learning');
+   if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{navigation:stage.dataset.variant,term:select.value},privateContent:null}).catch(()=>{});
+  }));
+ });
+ function restore(snapshot){
+  const data=snapshot?.modelContent;if(!data)return;
+  const stage=[...root.querySelectorAll('.stage')].find(item=>item.dataset.variant===data.navigation);if(!stage)return;
+  if(data.course){preview(stage,data.course);stage.querySelectorAll('button[data-course]').forEach(button=>button.classList.toggle('active',button.dataset.course===data.course));}
+  if(data.term){const select=stage.querySelector('select');if(select){select.value=data.term;const label=stage.querySelector('[data-term-label]');if(label)label.textContent=data.term;}}
+ }
+ restore(window.openai?.widgetState);
+ window.addEventListener('openai:set_globals',event=>restore(event.detail?.globals?.widgetState));
+ if(globalThis.Tweak){const stage=root.querySelector('[data-variant="Term groups"] .sidebar');const state={width:235};const tweak=new Tweak({container:stage,onChange:()=>{stage.style.width=state.width+'px';}});tweak.addSlider(state,'width',{label:'Sidebar width',min:210,max:280,unit:'px'});}
+})();
+</script>
+</div>
