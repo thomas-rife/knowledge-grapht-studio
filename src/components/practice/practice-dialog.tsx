@@ -27,6 +27,12 @@ function shuffledQuestions(items: PracticeQuizItem[]) {
   return shuffled;
 }
 
+export function nextPracticeQuestion<T extends PracticeQuizItem>(items: T[], currentId: number | undefined) {
+  if (currentId === undefined || items.length < 2) return undefined;
+  const index = items.findIndex(({ id }) => id === currentId);
+  return index < 0 ? undefined : items[(index + 1) % items.length];
+}
+
 export function PracticeDialog({ target, title, items, single = false, shuffle = false, heading, onPracticeAnother, onTakeFullQuiz, onClose }: {
   target: PracticeTarget;
   title: string;
@@ -111,6 +117,7 @@ function PracticeRunner({ target, item, isLast, singleQuestionActions, onAdvance
   const reviewId = "reviewId" in target ? target.reviewId : undefined;
   const [question, setQuestion] = useState<PracticeQuestion | null>(null);
   const [response, setResponse] = useState("");
+  const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [steps, setSteps] = useState<string[]>([]);
   const [selections, setSelections] = useState<Record<number, number>>({});
   const [result, setResult] = useState<PracticeResult | null>(null);
@@ -162,6 +169,7 @@ function PracticeRunner({ target, item, isLast, singleQuestionActions, onAdvance
     </div>
   </div> : <p className="practice-muted" role="status">{item.kind === "generated" ? "Generating question…" : "Loading question…"}</p>;
   const locked = busy || !!result;
+  const selectedAnswer = selectedOption === null ? undefined : question.options?.[selectedOption];
 
   return (
     <div className="practice-body">
@@ -177,15 +185,30 @@ function PracticeRunner({ target, item, isLast, singleQuestionActions, onAdvance
         {question.image_url && <img className="practice-image" src={question.image_url} alt="Question reference" />}
         {question.code && <pre className="practice-code">{question.code}</pre>}
 
-        {question.format === "mcq" && question.options && <div className="practice-options" role="radiogroup" aria-label="Answer options">
-          {question.options.map((o, i) => {
-            const state = result ? (o === result.answer ? "correct" : o === response ? "wrong" : "") : o === response ? "chosen" : "";
-            return <button type="button" role="radio" aria-checked={o === response} key={i} data-state={state} disabled={locked}
-              onClick={() => { setResponse(o); void check(o); }}>
-              <span className="practice-letter">{i < 26 ? String.fromCharCode(65 + i) : i + 1}</span><span className="practice-option-text">{o}</span>
-            </button>;
-          })}
-        </div>}
+        {question.format === "mcq" && question.options && <form className="practice-choice-form" onSubmit={(event) => {
+          event.preventDefault();
+          if (selectedAnswer !== undefined) void check(selectedAnswer);
+        }}>
+          <div className="practice-options" role="radiogroup" aria-label="Answer options">
+            {question.options.map((option, index) => {
+              const selected = selectedOption === index;
+              const state = result ? (option === result.answer ? "correct" : selected ? "wrong" : "") : selected ? "chosen" : "";
+              return (
+                <label className="practice-option" key={index} data-state={state}>
+                  <input type="radio" name="practice-answer-option" checked={selected} disabled={locked}
+                    onChange={() => setSelectedOption(index)} />
+                  <span className="practice-letter" aria-hidden="true">{index < 26 ? String.fromCharCode(65 + index) : index + 1}</span>
+                  <span className="practice-option-text">{option}</span>
+                </label>
+              );
+            })}
+          </div>
+          {!result && (
+            <button type="submit" className="practice-primary" disabled={busy || selectedAnswer === undefined}>
+              {busy ? "Submitting…" : "Submit answer"}
+            </button>
+          )}
+        </form>}
 
         {rearrange && <form className="practice-steps" onSubmit={(e) => { e.preventDefault(); void check(); }}>
           <div className="practice-rearrange">

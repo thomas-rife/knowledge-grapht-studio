@@ -40,6 +40,9 @@ export function CoursePracticeView({ courseId, lectures, instructorLessons }: {
   const topicIds = (lesson: PracticeLessonSummary) => lesson.topics.flatMap((topic) => topic.nodeId ? [topic.nodeId] : []);
   // Don't recommend topics from lessons that haven't happened yet.
   const recommendation = previewRecommendation(courseId, lessons.filter(({ lecture }) => !isUpcomingLesson(lecture.lecture_date)));
+  const relatedLessons = recommendation
+    ? lessons.filter(({ topics }) => topics.some(({ nodeId }) => nodeId === recommendation.topic.nodeId))
+    : [];
   const courseMastery = averageMastery([...new Set(lessons.flatMap(topicIds))].map((id) => topicMastery(courseId, id)));
 
   return (
@@ -56,7 +59,8 @@ export function CoursePracticeView({ courseId, lectures, instructorLessons }: {
             {recommendation ? (
               <>
                 <h3>{recommendation.topic.label}</h3>
-                <p className="practice-recommendation-reason">Unlocks the most of your course map. From {recommendation.lecture.title}.</p>
+                <p className="practice-recommendation-reason">{relatedLessons.map(({ lecture }) => lecture.title).join(" · ")}</p>
+                <p className="practice-recommendation-reason">Unlocks the most of your course map.</p>
               </>
             ) : (
               <p className="practice-recommendation-reason">Recommendations appear once lessons are linked to graph topics.</p>

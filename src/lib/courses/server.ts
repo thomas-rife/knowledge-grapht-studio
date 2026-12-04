@@ -1,7 +1,49 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { InstructorCourse, InstructorLesson, Material } from "@/lib/types";
+import type { InstructorCourse, InstructorLesson, InstructorSource, Material, ReviewMaterial } from "@/lib/types";
+
+type InstructorFile = {
+  id: string;
+  owner_id: string;
+  title: string;
+  kind: Material["kind"];
+  source_type: InstructorSource["source_type"];
+  url: string | null;
+  original_filename: string | null;
+  storage_path: string | null;
+  size_bytes: number | null;
+  created_at: string;
+  updated_at: string;
+};
+
+function instructorMaterial(file: InstructorFile, courseId: string, lectureId: string | null, source: InstructorSource): Material | null {
+  if (file.source_type === "link") {
+    if (!file.url || !URL.canParse(file.url) || !["https:", "http:"].includes(new URL(file.url).protocol)) return null;
+  }
+  // Reused instructor files need a distinct source ID in each private course.
+  const hash = createHash("sha256").update(`${courseId}:${file.id}`).digest();
+  hash[6] = (hash[6] & 15) | 128;
+  hash[8] = (hash[8] & 63) | 128;
+  const hex = hash.subarray(0, 16).toString("hex");
+  const id = `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+  return {
+    id,
+    owner_id: file.owner_id,
+    course_id: courseId,
+    lecture_id: lectureId,
+    title: file.title,
+    kind: file.kind,
+    original_filename: file.original_filename || "",
+    storage_key: file.storage_path || "",
+    size_bytes: file.size_bytes ?? 0,
+    sha256: createHash("sha256").update(`${file.id}:${file.updated_at}`).digest("hex"),
+    content: "",
+    created_at: file.created_at,
+    updated_at: file.updated_at,
+    source,
+  };
+}
 
 export async function instructorLibrary(
   db: SupabaseClient,
@@ -91,48 +133,43 @@ export async function instructorLibrary(
   for (const lesson of lessons)
     for (const file of files ?? []) {
       if (file.lesson_id !== lesson.lesson_id) continue;
-      if (file.source_type === "link") {
-        try {
-          if (!["https:", "http:"].includes(new URL(file.url).protocol))
-            continue;
-        } catch {
-          continue;
-        }
-      }
-      // A lesson can be reused by several classes; each private course needs a distinct source ID.
-      const hash = createHash("sha256")
-        .update(`${lesson.course_id}:${file.id}`)
-        .digest();
-      hash[6] = (hash[6] & 15) | 128;
-      hash[8] = (hash[8] & 63) | 128;
-      const hex = hash.subarray(0, 16).toString("hex");
-      const id = `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
-      materials.push({
-        id,
-        owner_id: file.owner_id,
-        course_id: lesson.course_id,
-        lecture_id: lesson.lecture_id,
-        title: file.title,
-        kind: file.kind,
-        original_filename: file.original_filename || "",
-        storage_key: file.storage_path || "",
-        size_bytes: file.size_bytes ?? 0,
-        sha256: createHash("sha256")
-          .update(`${file.id}:${file.updated_at}`)
-          .digest("hex"),
-        content: "",
-        created_at: file.created_at,
-        updated_at: file.updated_at,
-        source: {
-          type: "instructor",
-          class_id: lesson.class_id,
-          lesson_id: lesson.lesson_id,
-          source_type: file.source_type,
-          url: file.url,
-        },
+      const material = instructorMaterial(file, lesson.course_id, lesson.lecture_id, {
+        type: "instructor",
+        class_id: lesson.class_id,
+        lesson_id: lesson.lesson_id,
+        source_type: file.source_type,
+        url: file.url,
       });
+      if (material) materials.push(material);
     }
   return { instructorCourses: courses, instructorLessons: lessons, materials };
+}
+
+export async function reviewMaterials(db: SupabaseClient, courseId: string, classId: number, scope: { topicId: string } | { reviewId: string }): Promise<ReviewMaterial[]> {
+  const query = db.from("lesson_materials")
+    .select("id,owner_id,title,kind,source_type,url,storage_path,original_filename,size_bytes,created_at,updated_at,review_id,reviews!inner(name)")
+    .eq("ready", true)
+    .eq("reviews.class_id", classId)
+    .eq("reviews.is_published", true)
+    .order("title")
+    .order("id");
+  // Quote the topic ID as one PostgreSQL array element, including IDs with commas.
+  const { data, error } = await ("topicId" in scope
+    ? query.contains("reviews.topic_node_ids", `{"${scope.topicId.replace(/["\\]/g, "\\$&")}"}`)
+    : query.eq("review_id", scope.reviewId));
+  if (error) throw new Error("Could not load review materials.");
+  return (data ?? []).flatMap((file) => {
+    const review = Array.isArray(file.reviews) ? file.reviews[0] : file.reviews;
+    if (!review) return [];
+    const material = instructorMaterial(file, courseId, null, {
+      type: "instructor",
+      class_id: classId,
+      review_id: file.review_id,
+      source_type: file.source_type,
+      url: file.url,
+    });
+    return material ? [{ material, reviewName: review.name }] : [];
+  });
 }
 
 // Resolve IDs afresh on the server; never accept bucket paths or instructor metadata from a request.

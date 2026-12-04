@@ -38,6 +38,7 @@ export function LessonStack({ lesson, ownerId, expanded, expandedFolderId, focus
   const upcoming = isUpcomingLesson(lecture.lecture_date);
   return (
     <div
+      id={`lesson-${lecture.id}`}
       className={`stack-card ${expanded ? "expanded" : ""}${upcoming ? " is-upcoming" : ""}`}
       onMouseEnter={onHover}
       onMouseLeave={onHoverEnd}

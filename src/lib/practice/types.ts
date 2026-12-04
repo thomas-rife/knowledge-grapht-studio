@@ -24,18 +24,12 @@ export type PracticeQuestionTopics = {
   topicIds: string[];
   topics: string[];
 };
-export type ExamReviewQuestion = PracticeQuizItem & PracticeQuestionTopics & {
+export type PracticeQuestionSummary = PracticeQuizItem & PracticeQuestionTopics & {
   type: string;
   attempts: PracticeAttemptSummary | null;
   description: string | null;
 };
 export type CoursePracticeLesson = { lessonId: number; itemCount: number };
-export type LessonQuizItem = PracticeQuizItem & PracticeQuestionTopics & { formats: QuestionFormat[] };
-export type QuestionStyle = 'Quick' | 'Worked';
-/** Quick: pick or type an answer. Worked: show the steps or write code. */
-export const QUESTION_STYLES: Record<QuestionFormat, QuestionStyle> = {
-  mcq: 'Quick', rearrange: 'Quick', fill_blank: 'Quick', steps: 'Worked', code: 'Worked',
-};
 export type QuestionTable = { title: string; columns: string[]; rows: string[][] };
 export type RearrangePrompt = { parts: (string | null)[]; tokens: string[] };
 export type PracticeQuestion = {

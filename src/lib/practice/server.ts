@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { uuid } from '@/lib/chat/shared';
 import type { AuthoredQuestionRow } from './authored';
-import type { CoursePracticeLesson, Difficulty, ExamReview, LessonQuizItem, PracticeAttemptSummary, PracticeQuestionTopics, QuestionFormat } from './types';
+import type { CoursePracticeLesson, Difficulty, ExamReview, PracticeAttemptSummary, PracticeQuestionSummary, PracticeQuestionTopics, QuestionFormat } from './types';
 
 export class PracticeError extends Error {
   constructor(message: string, public status = 400) { super(message); }
@@ -38,6 +38,14 @@ export const GENERATED_PRACTICE_TYPE = 'generated-practice';
 export const STUDIO_PRACTICE_SOURCE = 'studio-practice';
 export const STUDIO_REVIEW_PRACTICE_SOURCE = 'studio-review-practice';
 export const QUIZ_QUESTION_TYPES = ['multiple-choice', 'multiple_choice', 'mcq', 'rearrange', GENERATED_PRACTICE_TYPE];
+
+export async function practiceGeneratorSummaries(hasTemplates: boolean) {
+  if (!hasTemplates) return new Map<string, string>();
+  type Catalog = { generators: { id: string; version: number; summary?: string }[] };
+  const { generators } = await generatorsApi<Catalog>('/generators', undefined, 3500)
+    .catch(() => ({ generators: [] }));
+  return new Map((generators ?? []).map(({ id, version, summary }) => [`${id}:${version}`, summary?.trim() ?? '']));
+}
 
 type PracticeScope = { lesson_id: number; class_id: number };
 type GeneratorConfig = {
@@ -121,26 +129,29 @@ export async function lessonForLecture(db: SupabaseClient, userId: string, lectu
   return { lesson_id: data.lesson_id, class_id: data.class_id };
 }
 
-export async function lessonQuizItems(db: SupabaseClient, scope: PracticeScope): Promise<LessonQuizItem[]> {
+export async function lessonQuizItems(db: SupabaseClient, userId: string, scope: PracticeScope) {
   const { data, error } = await db.from('questions')
-    .select('question_id,prompt,question_type,topics,generator_config,lesson_question_bank!inner(lesson_id),class_question_bank(class_id,topic_node_ids)')
+    .select('question_id,prompt,question_type,topics,lesson_question_bank!inner(lesson_id),class_question_bank(class_id,topic_node_ids),generator_id:generator_config->>generator_id,generator_version:generator_config->>generator_version')
     .in('question_type', QUIZ_QUESTION_TYPES)
     .eq('lesson_question_bank.lesson_id', scope.lesson_id)
     .eq('class_question_bank.class_id', scope.class_id)
     .order('question_id');
   if (error) throw new PracticeError('Could not load the lesson quiz.', 503);
-  return (data ?? []).filter(availableInClass).map(row => {
-    const generated = row.question_type === GENERATED_PRACTICE_TYPE;
-    const config = row.generator_config as GeneratorConfig | null;
-    return {
-      id: row.question_id,
-      title: row.prompt,
-      kind: generated ? 'generated' : 'authored',
-      // Only the formats leave the server; generator settings stay private.
-      formats: generated ? config?.formats ?? [] : [row.question_type === 'rearrange' ? 'rearrange' : 'mcq'],
-      ...questionTopics(row),
-    };
-  });
+  const rows = (data ?? []).filter(availableInClass);
+  const [attempts, summaries] = await Promise.all([
+    practiceAttemptSummaries(db, userId, scope.class_id, rows.map(({ question_id }) => question_id)).catch(() => null),
+    practiceGeneratorSummaries(rows.some(({ question_type }) => question_type === GENERATED_PRACTICE_TYPE)),
+  ]);
+  const practice: PracticeQuestionSummary[] = rows.map(row => ({
+    id: row.question_id,
+    title: row.prompt,
+    type: row.question_type,
+    kind: row.question_type === GENERATED_PRACTICE_TYPE ? 'generated' : 'authored',
+    attempts: attempts?.get(row.question_id) ?? null,
+    description: summaries.get(`${row.generator_id}:${row.generator_version}`) || null,
+    ...questionTopics(row),
+  }));
+  return { practice, attemptsAvailable: attempts !== null };
 }
 
 export async function lessonQuizQuestion(db: SupabaseClient, scope: PracticeScope, id: number): Promise<StoredQuizQuestion> {

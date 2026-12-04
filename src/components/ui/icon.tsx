@@ -73,6 +73,7 @@ const paths: Record<string, React.ReactNode> = {
   map: <path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4Zm0 0v13.5m6-11v13.5" />,
   folder: <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />,
   minus: <path d="M5 12h14" />,
+  infinity: <path d="M7 16c5 0 5-8 10-8a4 4 0 0 1 0 8c-5 0-5-8-10-8a4 4 0 0 0 0 8Z" />,
   maximize: <rect x="4" y="4" width="16" height="16" rx="2" />,
   restore: (
     <>

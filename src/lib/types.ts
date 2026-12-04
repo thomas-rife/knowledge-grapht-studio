@@ -5,7 +5,8 @@ export type Course = OwnedRecord & { term_id: string; code: string; title: strin
 export type Lecture = OwnedRecord & { course_id: string; title: string; lecture_date: string; parent_lesson_id?: string | null };
 export type InstructorCourse = { course_id: string; class_id: number; name: string; section: string };
 export type InstructorLesson = { lecture_id: string; course_id: string; class_id: number; lesson_id: number; topic_node_ids: string[]; topics: string[] };
-export type InstructorSource = { type: 'instructor'; class_id: number; lesson_id: number; source_type: 'file' | 'link'; url: string | null };
+export type InstructorSource = { type: 'instructor'; class_id: number; source_type: 'file' | 'link'; url: string | null } &
+  ({ lesson_id: number } | { review_id: string });
 export type Segment = { time?: number; end?: number; line_start?: number; line_end?: number; text: string };
 export type TranscriptFocus = { materialId: string; start: number; end: number; nonce: number; segments?: Segment[] };
 export type PdfFocus = { materialId: string; page: number; nonce: number };
@@ -16,6 +17,7 @@ export type Material = OwnedRecord & {
   is_ai_generated?: boolean; generated_by?: string | null; generation_metadata?: Record<string, unknown>;
   source?: InstructorSource;
 };
+export type ReviewMaterial = { material: Material; reviewName: string };
 export type NoteGenerationJob = OwnedRecord & {
   course_id: string; lecture_id: string; status: 'queued' | 'running' | 'succeeded' | 'failed';
   progress: string; model: string; source_material_ids: string[]; output_material_id?: string | null;

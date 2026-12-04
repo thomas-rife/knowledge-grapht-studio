@@ -29,7 +29,7 @@ function useDialog(onClose: () => void, busy = false) {
   return panel;
 }
 
-export function MaterialPreview({ material, materials, onClose, onOpenWorkspace, onRemove }: { material: Material; materials: Material[]; onClose: () => void; onOpenWorkspace: (material: Material) => void; onRemove?: (material: Material) => void }) {
+export function MaterialPreview({ material, materials, onClose, onOpenWorkspace, onRemove }: { material: Material; materials: Material[]; onClose: () => void; onOpenWorkspace?: (material: Material) => void; onRemove?: (material: Material) => void }) {
   const panel = useDialog(onClose);
   const [currentId, setCurrentId] = useState(material.id);
   const [pdfFocus, setPdfFocus] = useState<PdfFocus | null>(null);
@@ -47,7 +47,11 @@ export function MaterialPreview({ material, materials, onClose, onOpenWorkspace,
     setCurrentId(id); setTranscriptFocus({ materialId: id, start, end, segments, nonce: Date.now() }); setError('');
   }
   return <div className="modal-backdrop material-preview-backdrop"><section className="material-preview" ref={panel} role="dialog" aria-modal="true" aria-labelledby="material-preview-title" tabIndex={-1}>
-    <header className="material-preview-header"><div><span>Quick preview</span><h2 id="material-preview-title">{current.title}</h2></div><button className="secondary-button" onClick={() => onOpenWorkspace(current)}>Open in Workspace <Icon name="external" size={14}/></button><button className="icon-button" aria-label="Close preview" onClick={onClose}><Icon name="close" size={19}/></button></header>
+    <header className="material-preview-header">
+      <div><span>Quick preview</span><h2 id="material-preview-title">{current.title}</h2></div>
+      {onOpenWorkspace && <button className="secondary-button" onClick={() => onOpenWorkspace(current)}>Open in Workspace <Icon name="external" size={14}/></button>}
+      <button className="icon-button" aria-label="Close preview" onClick={onClose}><Icon name="close" size={19}/></button>
+    </header>
     {error && <p className="inline-error" role="alert">{error}</p>}
     <div className="material-preview-content">
       {!isExternalMaterial(current) && /\.pdf$/i.test(current.original_filename) ? <WorkspacePDF key={current.id} material={current} focus={pdfFocus}/> : <MaterialPanel key={current.id} material={current} embedded readOnly onClose={onClose} onSave={async () => {}} onMove={() => {}} onDrop={() => {}} onOpenSlide={openSlide} onOpenTranscript={openTranscript} pdfFocus={pdfFocus} transcriptFocus={transcriptFocus} seek={seek} onSeek={(time, lectureId) => {

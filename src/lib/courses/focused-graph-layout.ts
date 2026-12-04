@@ -1,17 +1,19 @@
-import { getViewportForBounds, type Rect } from "@xyflow/react";
+import { getViewportForBounds, type FitViewOptions, type Rect } from "@xyflow/react";
 import type { ElkNode } from "elkjs/lib/elk.bundled.js";
 import { GRAPH_FIT_PADDING } from "./lesson-overview";
 import type { InstructorGraph } from "./graph";
 
 export const FOCUSED_NODE_WIDTH = 160;
 export const FOCUSED_NODE_HEIGHT = 166;
-export type FocusedGraph = InstructorGraph & { bounds?: Rect };
+export const FOCUSED_GRAPH_MAX_FIT_ZOOM = 1.25;
+export type FocusedGraph = InstructorGraph & { bounds?: Rect; preferredBounds?: Rect };
 
 /** Reserve screen-sized label space as well as bubble space before fitting. */
 export async function layoutFocusedGraph(
   graph: InstructorGraph,
   visibleIds: ReadonlySet<string>,
   viewport = { width: 800, height: 600 },
+  padding: FitViewOptions["padding"] = GRAPH_FIT_PADDING,
 ): Promise<FocusedGraph> {
   const nodes = graph.nodes.filter((node) => visibleIds.has(node.id));
   const known = new Set(nodes.map((node) => node.id));
@@ -21,12 +23,14 @@ export async function layoutFocusedGraph(
   if (!nodes.length) return { nodes: [], edges: [] };
   const { default: ELK } = await import("elkjs/lib/elk.bundled.js");
   const engine = new ELK();
-  const labelWidth = Math.min(160, Math.max(80, viewport.width / 4));
+  let labelWidth = Math.min(160, Math.max(80, viewport.width / 4));
   let zoom = 1;
   let result: ElkNode | undefined;
+  let preferredBounds: Rect | undefined;
   // Re-estimate the fit because labels keep a minimum screen size as bubbles shrink.
   for (let pass = 0; pass < 10; pass++) {
     const scale = Math.min(1, zoom);
+    const packingLabelWidth = pass === 0 ? FOCUSED_NODE_WIDTH : labelWidth;
     result = await engine.layout({
       id: "focused-lesson",
       layoutOptions: {
@@ -39,12 +43,12 @@ export async function layoutFocusedGraph(
       },
       children: nodes.map((node) => ({
         id: node.id,
-        width: Math.max(FOCUSED_NODE_WIDTH, labelWidth / scale),
+        width: Math.max(FOCUSED_NODE_WIDTH, packingLabelWidth / scale),
         height: Math.max(
           FOCUSED_NODE_HEIGHT,
           106 +
             (Math.ceil(
-              node.data.label.length / Math.max(8, Math.floor(labelWidth / 8)),
+              node.data.label.length / Math.max(1, Math.floor(packingLabelWidth / 8)),
             ) *
               22) /
               scale,
@@ -56,15 +60,31 @@ export async function layoutFocusedGraph(
         targets: [edge.target],
       })),
     });
+    if (pass === 0) {
+      // Size the desktop column from the graph's natural proportions. Using the
+      // resized bounds would make the column resize itself again after each layout.
+      preferredBounds = { x: 0, y: 0, width: result.width ?? 1, height: result.height ?? 1 };
+      // A wide layer can have more labels than fit at their usual screen width.
+      // Reserve narrower labels for that layout instead of pushing nodes past the viewport.
+      const horizontalFit = getViewportForBounds(
+        { ...preferredBounds, height: 1 },
+        viewport.width,
+        viewport.height,
+        0,
+        1,
+        padding,
+      ).zoom;
+      labelWidth = Math.min(labelWidth, Math.max(1, Math.floor(FOCUSED_NODE_WIDTH * horizontalFit)));
+    }
     const fit = getViewportForBounds(
       { x: 0, y: 0, width: result.width ?? 1, height: result.height ?? 1 },
       viewport.width,
       viewport.height,
       0.05,
-      1.25,
-      GRAPH_FIT_PADDING,
+      FOCUSED_GRAPH_MAX_FIT_ZOOM,
+      padding,
     ).zoom;
-    if (Math.abs(fit - zoom) < 0.005) break;
+    if (pass > 0 && Math.abs(fit - zoom) < 0.005) break;
     zoom = fit;
   }
   const positions = new Map(
@@ -81,6 +101,7 @@ export async function layoutFocusedGraph(
       data: { ...node.data, labelWidth },
     })),
     edges,
+    preferredBounds,
     bounds: {
       x: 0,
       y: 0,

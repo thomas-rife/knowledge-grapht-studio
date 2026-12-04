@@ -1,12 +1,10 @@
 import type { NextRequest } from 'next/server';
 import { uuid } from '@/lib/chat/shared';
 import { authenticatedClient } from '@/lib/notes/server-auth';
-import { EXAM_REVIEW_FIELDS, examReviewFromRow, examReviewInClass, examReviewQuestionMetadata, failure, GENERATED_PRACTICE_TYPE, generatorsApi, practiceAttemptSummaries, practiceClassForCourse, PracticeError, QUIZ_QUESTION_TYPES } from '@/lib/practice/server';
-import type { ExamReview, ExamReviewQuestion } from '@/lib/practice/types';
+import { EXAM_REVIEW_FIELDS, examReviewFromRow, examReviewInClass, examReviewQuestionMetadata, failure, GENERATED_PRACTICE_TYPE, practiceAttemptSummaries, practiceClassForCourse, PracticeError, practiceGeneratorSummaries, QUIZ_QUESTION_TYPES } from '@/lib/practice/server';
+import type { ExamReview, PracticeQuestionSummary } from '@/lib/practice/types';
 
 export const runtime = 'nodejs';
-
-type GeneratorCatalog = { generators: { id: string; version: number; summary?: string }[] };
 
 export async function GET(request: NextRequest) {
   try {
@@ -22,7 +20,7 @@ export async function GET(request: NextRequest) {
     if (reviewId) {
       const review = await examReviewInClass(db, classId, reviewId);
 
-      const questions: ExamReviewQuestion[] = [];
+      const questions: PracticeQuestionSummary[] = [];
       for (let start = 0; ; start += pageSize) {
         const { data, error: questionError } = await db.rpc('studio_review_questions', { p_review_id: review.id })
           .in('question_type', QUIZ_QUESTION_TYPES).order('question_id').range(start, start + pageSize - 1);
@@ -40,14 +38,11 @@ export async function GET(request: NextRequest) {
         if (!data || data.length < pageSize) break;
       }
       const questionIds = questions.map(({ id }) => id);
-      const [attempts, questionMetadata, generators] = await Promise.all([
+      const [attempts, questionMetadata, summaries] = await Promise.all([
         practiceAttemptSummaries(db, user.id, classId, questionIds).catch(() => null),
         examReviewQuestionMetadata(classId, questionIds).catch(() => null),
-        questions.some(({ kind }) => kind === 'generated')
-          ? generatorsApi<GeneratorCatalog>('/generators', undefined, 3500).then(({ generators }) => generators ?? []).catch(() => [])
-          : [],
+        practiceGeneratorSummaries(questions.some(({ kind }) => kind === 'generated')),
       ]);
-      const summaries = new Map(generators.map(({ id, version, summary }) => [`${id}:${version}`, summary?.trim()]));
       for (const question of questions) {
         question.attempts = attempts?.get(question.id) ?? null;
         const metadata = questionMetadata?.get(question.id);

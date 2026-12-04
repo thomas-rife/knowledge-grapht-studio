@@ -1,6 +1,13 @@
 import { lessonTopics, type InstructorGraph, type LessonTopic } from "@/lib/courses/graph";
 import type { InstructorLesson } from "@/lib/types";
-import { QUESTION_STYLES, type LessonQuizItem, type PracticeQuestionTopics, type QuestionStyle } from "./types";
+import { topicMastery } from "./mastery";
+import type { PracticeQuestionSummary, PracticeQuestionTopics } from "./types";
+
+export type RankedPracticeTopic = LessonTopic & {
+  key: string;
+  mastery: number | null;
+  items: PracticeQuestionSummary[];
+};
 
 /** A lesson's topics. Current labels come from the graph; without it, the stored IDs still work. */
 export function practiceTopics(lesson: InstructorLesson, graph: InstructorGraph | null): LessonTopic[] {
@@ -18,7 +25,19 @@ export function questionsForTopic<T extends PracticeQuestionTopics>(items: T[], 
     (label !== "" && item.topics.some((tagged) => normalized(tagged) === label)));
 }
 
-export function questionStyles(items: LessonQuizItem[]): QuestionStyle[] {
-  const styles = new Set(items.flatMap((item) => item.formats.map((format) => QUESTION_STYLES[format])));
-  return (["Quick", "Worked"] as const).filter((style) => styles.has(style));
+export function rankPracticeTopics(courseId: string, topics: LessonTopic[], questions: PracticeQuestionSummary[] | null): RankedPracticeTopic[] {
+  return topics.map((topic) => ({
+    ...topic,
+    key: topic.nodeId ?? topic.label,
+    mastery: topicMastery(courseId, topic.nodeId),
+    items: questions ? questionsForTopic(questions, topic) : [],
+  })).sort((a, b) => (a.mastery ?? 2) - (b.mastery ?? 2));
+}
+
+export function questionTopicLabels(question: PracticeQuestionTopics, labels: ReadonlyMap<string, string>) {
+  const current = question.topicIds.flatMap((id) => labels.get(id) ?? []);
+  const tags = current.length && current.length === question.topicIds.length
+    ? current
+    : question.topics.length ? question.topics : current;
+  return [...new Set(tags.map((label) => label.trim()).filter(Boolean))];
 }

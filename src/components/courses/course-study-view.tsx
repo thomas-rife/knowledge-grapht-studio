@@ -33,7 +33,18 @@ export function CourseStudyView({ courseId, ownerId, lectures, instructorLessons
 }) {
   const map = useCourseMap();
   const container = useRef<HTMLDivElement>(null);
+  const jumpedToLesson = useRef<string | null>(null);
   useFillToBottom(container, isInstructorCourse);
+  useLayoutEffect(() => {
+    if (!expandedLectureId || jumpedToLesson.current === expandedLectureId) return;
+    const id = `lesson-${expandedLectureId}`;
+    if (window.location.hash !== `#${id}`) return;
+    const stack = document.getElementById(id);
+    if (!stack || !container.current?.contains(stack)) return;
+    jumpedToLesson.current = expandedLectureId;
+    stack.scrollIntoView({ block: "start" });
+    stack.querySelector<HTMLButtonElement>(".stack-trigger")?.focus({ preventScroll: true });
+  }, [expandedLectureId]);
   const lessons = useMemo(() => {
     const filesByLecture = new Map<string, Material[]>();
     for (const material of materials) {

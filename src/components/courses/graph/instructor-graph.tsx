@@ -11,6 +11,9 @@ import {
   Background,
   Controls,
   Panel,
+  getViewportForBounds,
+  type FitViewOptions,
+  type Rect,
   type ReactFlowInstance,
   type Viewport,
   useNodesState,
@@ -46,6 +49,9 @@ type MapInteractions = {
   onTopicHover?: (nodeId: string | null) => void;
   /** A topic node was clicked (not dragged). */
   onTopicSelect?: (nodeId: string) => void;
+  /** Let an embedded lesson map size its column from the arranged topics. */
+  onLayoutBounds?: (bounds: Rect | null) => void;
+  fitPadding?: FitViewOptions["padding"];
   lessons?: MapLesson[];
   /** Lesson whose graph toggle is on; drives the zoom-in / zoom-out hand-off. */
   activeLessonId?: string | null;
@@ -53,8 +59,24 @@ type MapInteractions = {
 
 // The incoming graph finishes the zoom the outgoing view started, so its part is short.
 const ENTRANCE_MS = 340;
+const TOPIC_MIN_ZOOM = 0.05;
+const TOPIC_MAX_ZOOM = 2;
 const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function fitTopicBounds(
+  flow: ReactFlowInstance<TopicNode>,
+  element: HTMLDivElement | null,
+  bounds: Rect,
+  padding: NonNullable<FitViewOptions["padding"]>,
+  duration: number,
+) {
+  if (element && typeof padding !== "number") {
+    const viewport = getViewportForBounds(bounds, element.clientWidth, element.clientHeight, TOPIC_MIN_ZOOM, TOPIC_MAX_ZOOM, padding);
+    return flow.setViewport(viewport, { duration });
+  }
+  return flow.fitBounds(bounds, { padding: typeof padding === "number" ? padding : GRAPH_FIT_PADDING, duration });
+}
 
 type CourseGraphProps = MapInteractions & { graph: InstructorGraph; courseId: string };
 
@@ -203,6 +225,8 @@ export function TopicGraph({
   onAllTopics,
   onTopicHover,
   onTopicSelect,
+  onLayoutBounds,
+  fitPadding = GRAPH_FIT_PADDING,
   fullGraph = false,
   lessons,
   entrance = false,
@@ -234,8 +258,10 @@ export function TopicGraph({
     homeNodes,
     ready: layoutReady,
     error: layoutError,
+    viewport: layoutViewport,
     bounds: layoutBounds,
-  } = useFocusedGraphLayout(graph, visibleIds, surface);
+    preferredBounds,
+  } = useFocusedGraphLayout(graph, visibleIds, surface, fitPadding);
   const [nodes, setNodes, onNodesChange] = useNodesState<TopicNode>(
     homeNodes.map((node) => ({ ...node, draggable: true })),
   );
@@ -251,10 +277,7 @@ export function TopicGraph({
     homes: typeof homeNodes;
     ids: typeof visibleIds;
     focus: typeof focusRequest;
-    zoom: number;
   } | null>(null);
-  // Zooming out is locked at the fitted view of a toggled lesson (set once its entrance finishes).
-  const [zoomFloor, setZoomFloor] = useState<number | null>(null);
   // The entrance plays once per graph instance, not on every refit.
   const entered = useRef(false);
   const preparedCallback = useRef(onPrepared);
@@ -267,6 +290,9 @@ export function TopicGraph({
     fitted?.homes === homeNodes &&
     fitted?.ids === visibleIds &&
     fitted?.focus === focusRequest;
+  useEffect(() => {
+    if (visibleIds && layoutReady && !leaving) onLayoutBounds?.(preferredBounds ?? null);
+  }, [visibleIds, layoutReady, preferredBounds, leaving, onLayoutBounds]);
   useEffect(() => setHoveredNodeId(null), [visibleIds]);
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -285,10 +311,7 @@ export function TopicGraph({
       secondFrame = requestAnimationFrame(() => {
         const move =
           visibleIds && !focusRequest && layoutBounds
-            ? flow.fitBounds(layoutBounds, {
-                padding: GRAPH_FIT_PADDING,
-                duration: 0,
-              })
+            ? fitTopicBounds(flow, surface.current, layoutBounds, fitPadding, 0)
             : flow.fitView({
                 ...(focusRequest
                   ? { nodes: [{ id: focusRequest.nodeId }] }
@@ -296,18 +319,16 @@ export function TopicGraph({
                     ? { nodes: [...visibleIds].map((id) => ({ id })) }
                     : {}),
                 includeHiddenNodes: !!visibleIds || !!focusRequest,
-                padding: GRAPH_FIT_PADDING,
-                minZoom: 0.05,
-                maxZoom: focusRequest || visibleIds ? 1.25 : 2,
+                padding: fitPadding,
+                minZoom: TOPIC_MIN_ZOOM,
+                maxZoom: focusRequest || visibleIds ? 1.25 : TOPIC_MAX_ZOOM,
                 duration: 0,
               });
         void move.then(async () => {
           if (!active) return;
-          const fittedZoom = flow.getZoom();
           const element = surface.current;
           const fit = flow.getViewport?.() ?? null;
           fittedViewport.current = fit;
-          setZoomFloor(null);
           const enter = entrance && !entered.current && !focusRequest && !!element && !!fit && !prefersReducedMotion();
           entered.current = true;
           if (enter) {
@@ -323,11 +344,9 @@ export function TopicGraph({
             homes: homeNodes,
             ids: visibleIds,
             focus: focusRequest,
-            zoom: fittedZoom,
           });
           preparedCallback.current?.();
           if (enter) setEntranceReady((value) => value + 1);
-          else if (visibleIds) setZoomFloor(fittedZoom);
         });
       });
     });
@@ -345,15 +364,16 @@ export function TopicGraph({
     layoutReady,
     homeNodes,
     layoutBounds,
+    layoutViewport,
+    fitPadding,
   ]);
   // Reveal: glide in from the prepared start once the parent stops holding this graph.
   useEffect(() => {
     const fit = pendingEntrance.current;
     if (hold || !fit || !flow) return;
     pendingEntrance.current = null;
-    void flow.setViewport(fit, { duration: ENTRANCE_MS, interpolate: "linear" })
-      .then(() => { if (visibleIds) setZoomFloor(fit.zoom); });
-  }, [hold, entranceReady, flow, visibleIds]);
+    void flow.setViewport(fit, { duration: ENTRANCE_MS, interpolate: "linear" });
+  }, [hold, entranceReady, flow]);
   // Leaving: zoom out with the same scale the overview uses, or back in if the switch is undone.
   const wasLeaving = useRef(false);
   useEffect(() => {
@@ -361,7 +381,6 @@ export function TopicGraph({
     if (!flow || !element || !flow.getViewport) return;
     if (leaving) {
       wasLeaving.current = true;
-      // minZoom drops its floor in this same render (below), so the zoom can start right away.
       if (prefersReducedMotion()) return;
       void flow.setViewport(
         scaledAboutCenter(flow.getViewport(), GRAPH_ENTRANCE_SCALE, element.clientWidth, element.clientHeight),
@@ -372,9 +391,8 @@ export function TopicGraph({
     const fit = fittedViewport.current;
     if (!wasLeaving.current || !fit) return;
     wasLeaving.current = false;
-    void flow.setViewport(fit, { duration: prefersReducedMotion() ? 0 : ENTRANCE_MS, interpolate: "linear" })
-      .then(() => { if (visibleIds) setZoomFloor(fit.zoom); });
-  }, [leaving, flow, visibleIds]);
+    void flow.setViewport(fit, { duration: prefersReducedMotion() ? 0 : ENTRANCE_MS, interpolate: "linear" });
+  }, [leaving, flow]);
   // Graph hover wins; then a topic tag hovered in the sidebar; then the lesson/focus context.
   const emphasized = useMemo(
     () =>
@@ -503,11 +521,8 @@ export function TopicGraph({
       zoomOnPinch
       panOnScroll
       panOnDrag
-      // A lesson opened from its graph toggle can zoom in, but not out past its fitted view.
-      minZoom={
-        visibleIds && cameraReady && zoomFloor !== null && !leaving ? zoomFloor : 0.05
-      }
-      maxZoom={2}
+      minZoom={TOPIC_MIN_ZOOM}
+      maxZoom={TOPIC_MAX_ZOOM}
       preventScrolling
     >
       <LiquidGraphLayer enabled={cameraReady} />
@@ -533,12 +548,12 @@ export function TopicGraph({
             onAllTopics?.();
             const duration = reducedMotion ? 0 : 350;
             if (visibleIds && layoutBounds) {
-              void flow?.fitBounds(layoutBounds, { padding: GRAPH_FIT_PADDING, duration });
+              if (flow) void fitTopicBounds(flow, surface.current, layoutBounds, fitPadding, duration);
               return;
             }
             void flow?.fitView({
               includeHiddenNodes: false,
-              padding: GRAPH_FIT_PADDING,
+               padding: fitPadding,
               duration,
             });
           }}

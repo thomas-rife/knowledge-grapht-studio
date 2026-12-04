@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
     const lectureId = request.nextUrl.searchParams.get('lectureId') ?? '';
     if (!uuid(lectureId)) throw new PracticeError('Choose a valid lesson.');
     const scope = await lessonForLecture(db, user.id, lectureId);
-    const practice = await lessonQuizItems(db, scope);
-    return Response.json({ practice }, { headers: { 'Cache-Control': 'no-store' } });
+    const lesson = await lessonQuizItems(db, user.id, scope);
+    return Response.json(lesson, { headers: { 'Cache-Control': 'no-store' } });
   } catch (e) { return failure(e, 'Could not load the quiz.'); }
 }
